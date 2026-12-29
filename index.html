@@ -484,6 +484,7 @@
         #cat-all:checked ~ .category-bar .lbl-all,
         #cat-bogo:checked ~ .category-bar .lbl-bogo,
         #cat-baybay:checked ~ .category-bar .lbl-baybay,
+        #cat-carmen:checked ~ .category-bar .lbl-carmen,
         #cat-videos:checked ~ .category-bar .lbl-videos,
         #cat-range999:checked ~ .category-bar .lbl-range999 {
             background: linear-gradient(135deg, #7e22ce 0%, #c2410c 100%);
@@ -500,6 +501,7 @@
 
         #cat-bogo:checked ~ .blog-list .blog-post:not([data-cat="bogo"]),
         #cat-baybay:checked ~ .blog-list .blog-post:not([data-cat="baybay"]),
+        #cat-carmen:checked ~ .blog-list .blog-post:not([data-cat="carmen"]),
         #cat-videos:checked ~ .blog-list .blog-post:not([data-cat="videos"]),
         #cat-stories:checked ~ .blog-list .blog-post:not([data-cat="stories"]),
         #cat-range999:checked ~ .blog-list .blog-post:not([data-cat="range999"]) {
@@ -1711,6 +1713,7 @@ Your chorus goes here...</div>
             <input type="radio" name="blog-cat" id="cat-all" checked>
             <input type="radio" name="blog-cat" id="cat-bogo">
             <input type="radio" name="blog-cat" id="cat-baybay">
+            <input type="radio" name="blog-cat" id="cat-carmen">
             <input type="radio" name="blog-cat" id="cat-videos">
             <input type="radio" name="blog-cat" id="cat-stories">
             <input type="radio" name="blog-cat" id="cat-range999">
@@ -1719,6 +1722,7 @@ Your chorus goes here...</div>
                 <label for="cat-all" class="cat-label lbl-all">✦ All Posts</label>
                 <label for="cat-bogo" class="cat-label lbl-bogo">Bogo City, Cebu</label>
                 <label for="cat-baybay" class="cat-label lbl-baybay">Baybay City, Leyte</label>
+                <label for="cat-carmen" class="cat-label lbl-carmen">Carmen, Cebu</label>
                 <label for="cat-videos" class="cat-label lbl-videos">Video News</label>
                 <label for="cat-stories" class="cat-label lbl-stories">Song Stories</label>
                 <label for="cat-range999" class="cat-label lbl-range999">Range 999 Case</label>
@@ -2229,6 +2233,42 @@ Your chorus goes here...</div>
                     </ul>
                 </article>
 
+                <!-- CARMEN, CEBU NEWS -->
+                <article class="blog-post" data-cat="carmen" id="carmen-cebu-fire-incident-2026-12-29">
+                    <div class="blog-date">Carmen, Cebu • December 29, 2026 • Around 6:00 PM</div>
+                    <h2 class="blog-title">FIRE REPORTED AT A STORE SELLING FIRECRACKERS IN POBLACION, CARMEN, CEBU</h2>
+                    <div class="blog-content">
+                        <p><strong>Poblacion, Carmen, Cebu — December 29, 2026, around 6:00 PM.</strong></p>
+                        <p>A fire was reported at a store selling firecrackers in Poblacion, Carmen, Cebu. This report is based solely on the incident description and reference materials supplied for this post.</p>
+                        <p><em>Verification note:</em> Further details, including the cause of the fire, the extent of damage, whether anyone was injured, and the actions taken by responders, have not been independently confirmed. This report will need to be updated when reliable information from authorities or other verified sources becomes available.</p>
+                    </div>
+
+                    <h3 style="margin:1.4rem 0 .7rem;color:#f3e8ff;">Video reference</h3>
+                    <div class="video-news-grid" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));">
+                        <div class="video-news-item">
+                            <div class="video-news-header">
+                                <span class="video-news-title">TikTok video related to the Carmen fire incident</span>
+                            </div>
+                            <div class="tiktok-video-frame">
+                                <button class="lazy-video-placeholder" type="button" data-video-src="https://www.tiktok.com/embed/v2/7724784137340652808" data-video-title="Carmen Cebu fire incident" aria-label="Play TikTok video about the Carmen Cebu fire incident">
+                                    <span class="lazy-video-play" aria-hidden="true">▶</span>
+                                    <span class="lazy-video-label">Tap to load video</span>
+                                </button>
+                            </div>
+                            <p><a href="https://www.tiktok.com/video/7724784137340652808" target="_blank" rel="noopener noreferrer">Open original TikTok video →</a></p>
+                        </div>
+                    </div>
+
+                    <h3 style="margin:1.4rem 0 .7rem;color:#f3e8ff;">Sources and related posts</h3>
+                    <ul style="padding-left:1.25rem;line-height:1.9;overflow-wrap:anywhere;">
+                        <li><strong>Facebook reference 1</strong> — <a href="https://www.facebook.com/share/v/19my5ahfN6/" target="_blank" rel="noopener noreferrer">View related video</a></li>
+                        <li><strong>Facebook reference 2</strong> — <a href="https://www.facebook.com/share/r/1Cn7oTFYoN/" target="_blank" rel="noopener noreferrer">View related reel</a></li>
+                        <li><strong>Facebook reference 3</strong> — <a href="https://www.facebook.com/share/r/1FeP4SBPNa/" target="_blank" rel="noopener noreferrer">View related reel</a></li>
+                        <li><strong>Facebook reference 4</strong> — <a href="https://www.facebook.com/share/r/1AT1oCgEhY/" target="_blank" rel="noopener noreferrer">View related reel</a></li>
+                        <li><strong>Facebook reference 5</strong> — <a href="https://www.facebook.com/share/r/1ABsS88kVy/" target="_blank" rel="noopener noreferrer">View related reel</a></li>
+                    </ul>
+                </article>
+
                 <!-- SONG STORIES -->
                 <article class="blog-post" data-cat="stories">
                     <div class="blog-date">Song Stories • December 29, 2026</div>
@@ -2648,6 +2688,7 @@ Your chorus goes here...</div>
             if (cat === "videos") return "Bogo City Video News";
             if (cat === "bogo") return "Bogo City Compilation";
             if (cat === "baybay") return "Baybay City, Leyte";
+            if (cat === "carmen") return "Carmen, Cebu News";
             if (cat === "stories") return "Song Stories";
         }
         return "Website";
