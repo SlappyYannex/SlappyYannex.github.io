@@ -3,24 +3,24 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Ryan Comporal Vines — original lyrics, AI vocals, music stories, and curated local video news compilations.">
+    <meta name="theme-color" content="#050308">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Ryan Comporal Vines — Music &amp; Blog Studio">
+    <meta property="og:description" content="Original lyrics, AI vocals, music stories, and local video news compilations.">
+    <meta name="twitter:card" content="summary">
     <title>Ryan Comporal Vines — Music &amp; Blog Studio</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700;900&family=Cormorant+Garamond:ital,wght@0,500;0,700;1,400&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
     <style>
         :root {
-            --bg-void: #06040a;
-            --bg-abyss: #0d0814;
-            --card-bg: rgba(18, 12, 28, 0.88);
-            --card-inner: rgba(10, 6, 16, 0.9);
-            --card-border: rgba(192, 132, 252, 0.18);
+            --bg-void: #050308;
+            --bg-abyss: #0c0713;
+            --card-bg: rgba(16, 11, 24, 0.9);
+            --card-inner: rgba(8, 5, 13, 0.94);
+            --card-border: rgba(192, 132, 252, 0.2);
             --occult-purple: #9333ea;
-            --occult-violet: #a855f7;
             --ember-orange: #f97316;
             --ember-gold: #fbbf24;
             --blood-crimson: #dc2626;
-            --spectral-glow: rgba(168, 85, 247, 0.32);
-            --fire-glow: rgba(249, 115, 22, 0.45);
             --text-main: #f3e8ff;
             --text-muted: #b8a6cc;
         }
@@ -28,12 +28,11 @@
         body {
             background-color: var(--bg-void);
             background-image:
-                radial-gradient(ellipse at 50% 0%, rgba(126, 34, 206, 0.24) 0%, transparent 55%),
+                radial-gradient(ellipse at 50% 0%, rgba(126, 34, 206, 0.22) 0%, transparent 55%),
                 radial-gradient(circle at 15% 35%, rgba(220, 38, 38, 0.08) 0%, transparent 45%),
-                radial-gradient(circle at 85% 65%, rgba(88, 28, 135, 0.14) 0%, transparent 50%),
-                repeating-radial-gradient(circle at 50% 50%, rgba(255,255,255,0.015) 0, rgba(255,255,255,0.015) 1px, transparent 1px, transparent 36px);
+                radial-gradient(circle at 85% 65%, rgba(88, 28, 135, 0.14) 0%, transparent 50%);
             color: var(--text-main);
-            font-family: 'Inter', system-ui, -apple-system, sans-serif;
+            font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Georgia, serif;
             line-height: 1.65;
             padding-bottom: 55px;
             min-height: 100vh;
@@ -42,7 +41,6 @@
         input[name="nav-tab"],
         input[name="blog-cat"] { display: none; }
 
-        /* Spectral Floating Mist & Embers */
         .paranormal-mist {
             position: fixed;
             inset: 0;
@@ -62,25 +60,23 @@
             position: relative;
             z-index: 2;
             text-align: center;
-            padding: 44px 16px 34px;
-            background:
-                radial-gradient(ellipse at 50% 10%, rgba(249, 115, 22, 0.16) 0%, rgba(126, 34, 206, 0.22) 38%, rgba(6, 4, 10, 0) 75%);
-            border-bottom: 1px solid rgba(192, 132, 252, 0.22);
-            box-shadow: 0 12px 40px rgba(0, 0, 0, 0.75);
+            padding: 36px 16px 32px;
+            background: radial-gradient(ellipse at 50% 8%, rgba(249, 115, 22, 0.16) 0%, rgba(126, 34, 206, 0.2) 38%, rgba(5, 3, 8, 0) 75%);
+            border-bottom: 1px solid rgba(192, 132, 252, 0.24);
+            box-shadow: 0 12px 40px rgba(0, 0, 0, 0.8);
         }
 
-        /* Occult Sigil Bar */
         .occult-sigils {
-            font-size: 0.85rem;
+            font-size: 0.9rem;
             letter-spacing: 8px;
-            color: rgba(251, 191, 36, 0.65);
+            color: rgba(251, 191, 36, 0.72);
             margin-bottom: 10px;
-            text-shadow: 0 0 12px rgba(249, 115, 22, 0.6);
+            text-shadow: 0 0 12px rgba(249, 115, 22, 0.65);
             animation: runePulse 4s ease-in-out infinite alternate;
         }
         @keyframes runePulse {
             0% { opacity: 0.55; text-shadow: 0 0 8px rgba(168, 85, 247, 0.5); }
-            100% { opacity: 1; text-shadow: 0 0 18px rgba(249, 115, 22, 0.9); }
+            100% { opacity: 1; text-shadow: 0 0 18px rgba(249, 115, 22, 0.95); }
         }
 
         .studio-tag {
@@ -94,18 +90,44 @@
             border: 1px solid rgba(251, 191, 36, 0.38);
             padding: 5px 15px;
             border-radius: 99px;
-            margin-bottom: 14px;
+            margin-bottom: 12px;
             box-shadow: 0 0 18px rgba(249, 115, 22, 0.22);
+        }
+
+        .ember-bar {
+            display: flex;
+            justify-content: center;
+            gap: 14px;
+            margin-bottom: 8px;
+            height: 10px;
+        }
+        .ember-spark {
+            width: 4px;
+            height: 4px;
+            border-radius: 50%;
+            background: #fbbf24;
+            box-shadow: 0 0 8px #f97316, 0 0 14px #dc2626;
+            animation: sparkRise 2.4s ease-in infinite;
+        }
+        .ember-spark:nth-child(2) { animation-delay: 0.5s; background: #f97316; }
+        .ember-spark:nth-child(3) { animation-delay: 1.1s; width: 5px; height: 5px; }
+        .ember-spark:nth-child(4) { animation-delay: 1.7s; background: #ef4444; }
+        .ember-spark:nth-child(5) { animation-delay: 0.8s; }
+        @keyframes sparkRise {
+            0% { transform: translateY(8px) scale(1); opacity: 0; }
+            35% { opacity: 1; }
+            100% { transform: translateY(-22px) scale(0.2); opacity: 0; }
         }
 
         /* FIERY ANIMATED MAIN TITLE */
         header h1 {
-            font-family: 'Cinzel Decorative', Georgia, serif;
-            font-size: clamp(2rem, 5.8vw, 3.2rem);
+            font-family: Georgia, 'Times New Roman', serif;
+            font-size: clamp(2rem, 6vw, 3.3rem);
             font-weight: 900;
-            letter-spacing: 0.04em;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
             line-height: 1.15;
-            margin-bottom: 12px;
+            margin-bottom: 14px;
             background: linear-gradient(
                 0deg,
                 #7f1d1d 0%,
@@ -121,7 +143,6 @@
             animation:
                 hellfireFlow 2.6s ease-in-out infinite alternate,
                 hellfireGlow 1.8s ease-in-out infinite alternate;
-            position: relative;
         }
 
         @keyframes hellfireFlow {
@@ -151,36 +172,136 @@
             }
         }
 
-        /* Floating Ember Sparks around Title */
-        .ember-bar {
-            display: flex;
-            justify-content: center;
-            gap: 14px;
-            margin-bottom: 10px;
-            height: 10px;
+        /* DIVIDER LINE BELOW TITLE */
+        .title-divider {
+            width: min(92%, 680px);
+            height: 2px;
+            margin: 0 auto 18px;
+            border: 0;
+            background: linear-gradient(90deg, transparent 0%, #9333ea 20%, #f97316 50%, #9333ea 80%, transparent 100%);
+            box-shadow: 0 0 14px rgba(249, 115, 22, 0.75);
         }
-        .ember-spark {
-            width: 4px;
-            height: 4px;
-            border-radius: 50%;
-            background: #fbbf24;
-            box-shadow: 0 0 8px #f97316, 0 0 14px #dc2626;
-            animation: sparkRise 2.4s ease-in infinite;
+
+        /* BLACK COVER PHOTO BOX WITH UPSIDE-DOWN CROSS, ANIMATED CREEPY EYES & MOVING DUST */
+        .cover-banner-box {
+            position: relative;
+            width: min(94%, 720px);
+            height: 230px;
+            margin: 0 auto 20px;
+            background-color: #000000;
+            border: 1.5px solid rgba(249, 115, 22, 0.48);
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow:
+                0 14px 40px rgba(0, 0, 0, 0.95),
+                0 0 30px rgba(220, 38, 38, 0.25),
+                inset 0 0 50px rgba(0, 0, 0, 0.98);
         }
-        .ember-spark:nth-child(2) { animation-delay: 0.5s; background: #f97316; }
-        .ember-spark:nth-child(3) { animation-delay: 1.1s; width: 5px; height: 5px; }
-        .ember-spark:nth-child(4) { animation-delay: 1.7s; background: #ef4444; }
-        .ember-spark:nth-child(5) { animation-delay: 0.8s; }
-        @keyframes sparkRise {
-            0% { transform: translateY(8px) scale(1); opacity: 0; }
-            35% { opacity: 1; }
-            100% { transform: translateY(-22px) scale(0.2); opacity: 0; }
+
+        .cover-scene-svg {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            display: block;
+            z-index: 1;
+        }
+
+        /* Creepy Eyes Animations */
+        .eye-glow-pulse {
+            animation: eyeFlare 3.4s ease-in-out infinite alternate;
+            transform-origin: center;
+        }
+        @keyframes eyeFlare {
+            0% { opacity: 0.78; filter: drop-shadow(0 0 6px #16a34a); }
+            50% { opacity: 1; filter: drop-shadow(0 0 18px #4ade80) drop-shadow(0 0 28px #22c55e); }
+            100% { opacity: 0.85; filter: drop-shadow(0 0 10px #166534); }
+        }
+
+        .creepy-pupils {
+            animation: eyeWatch 6.5s ease-in-out infinite;
+        }
+        @keyframes eyeWatch {
+            0%, 100% { transform: translate(0px, 0px); }
+            20% { transform: translate(-7px, 2px); }
+            45% { transform: translate(8px, -2px); }
+            70% { transform: translate(0px, 3px); }
+            85% { transform: translate(-4px, -1px); }
+        }
+
+        .eyelid-blink {
+            transform-origin: 360px 102px;
+            animation: creepyBlink 5.8s infinite;
+        }
+        @keyframes creepyBlink {
+            0%, 91%, 96%, 100% { transform: scaleY(0); }
+            93.5% { transform: scaleY(1); }
+        }
+
+        .cross-aura {
+            animation: crossThrob 4s ease-in-out infinite alternate;
+        }
+        @keyframes crossThrob {
+            0% { filter: drop-shadow(0 0 6px rgba(220, 38, 38, 0.55)); }
+            100% { filter: drop-shadow(0 0 18px rgba(249, 115, 22, 0.95)); }
+        }
+
+        /* Moving Dust & Ash Overlay inside Cover Photo */
+        .cover-dust-layer {
+            position: absolute;
+            inset: -40px;
+            z-index: 2;
+            pointer-events: none;
+            background-image:
+                radial-gradient(1.5px 1.5px at 24px 36px, rgba(255, 237, 213, 0.85), transparent),
+                radial-gradient(2px 2px at 95px 140px, rgba(251, 191, 36, 0.75), transparent),
+                radial-gradient(1px 1px at 170px 60px, rgba(255, 255, 255, 0.8), transparent),
+                radial-gradient(2.5px 2.5px at 240px 180px, rgba(249, 115, 22, 0.7), transparent),
+                radial-gradient(1.5px 1.5px at 310px 90px, rgba(226, 232, 240, 0.75), transparent),
+                radial-gradient(2px 2px at 140px 210px, rgba(254, 240, 138, 0.65), transparent);
+            background-size: 340px 240px;
+            animation: dustFloatA 11s linear infinite;
+        }
+        .cover-dust-layer-2 {
+            position: absolute;
+            inset: -40px;
+            z-index: 3;
+            pointer-events: none;
+            background-image:
+                radial-gradient(1px 1px at 50px 110px, rgba(255, 255, 255, 0.65), transparent),
+                radial-gradient(2px 2px at 190px 30px, rgba(251, 146, 60, 0.65), transparent),
+                radial-gradient(1.5px 1.5px at 280px 160px, rgba(255, 255, 255, 0.7), transparent),
+                radial-gradient(1px 1px at 110px 190px, rgba(253, 230, 138, 0.6), transparent);
+            background-size: 310px 220px;
+            animation: dustFloatB 16s linear infinite;
+        }
+        .cover-smoke-drift {
+            position: absolute;
+            inset: 0;
+            z-index: 2;
+            pointer-events: none;
+            background: radial-gradient(ellipse at 50% 95%, rgba(127, 29, 29, 0.25) 0%, transparent 65%);
+            animation: smokeBreathe 5s ease-in-out infinite alternate;
+        }
+        @keyframes dustFloatA {
+            0% { transform: translate3d(0px, 24px, 0); opacity: 0.75; }
+            50% { opacity: 1; }
+            100% { transform: translate3d(65px, -45px, 0); opacity: 0.75; }
+        }
+        @keyframes dustFloatB {
+            0% { transform: translate3d(20px, -15px, 0); opacity: 0.55; }
+            50% { opacity: 0.9; }
+            100% { transform: translate3d(-55px, 35px, 0); opacity: 0.55; }
+        }
+        @keyframes smokeBreathe {
+            0% { opacity: 0.45; transform: scale(0.98); }
+            100% { opacity: 0.9; transform: scale(1.04); }
         }
 
         header p {
-            font-family: 'Cormorant Garamond', Georgia, serif;
+            font-family: Georgia, 'Times New Roman', serif;
             color: #d8b4fe;
-            font-size: 1.12rem;
+            font-size: 1.05rem;
             font-style: italic;
             max-width: 540px;
             margin: 0 auto 22px;
@@ -189,11 +310,11 @@
         /* Witchy Dashboard Navigation Tabs */
         .nav-tabs {
             display: inline-flex;
-            background: rgba(14, 9, 22, 0.92);
+            background: rgba(12, 8, 20, 0.95);
             padding: 6px;
             border-radius: 99px;
-            border: 1px solid rgba(192, 132, 252, 0.3);
-            box-shadow: 0 0 25px rgba(147, 51, 234, 0.22), inset 0 0 12px rgba(0, 0, 0, 0.8);
+            border: 1px solid rgba(192, 132, 252, 0.32);
+            box-shadow: 0 0 25px rgba(147, 51, 234, 0.22), inset 0 0 12px rgba(0, 0, 0, 0.85);
             gap: 6px;
         }
         .tab-label {
@@ -244,7 +365,6 @@
             flex-direction: column;
             gap: 14px;
             box-shadow: 0 10px 32px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.06);
-            backdrop-filter: blur(10px);
             position: relative;
         }
         .track-card::before {
@@ -263,8 +383,8 @@
             padding-right: 16px;
         }
         .track-title {
-            font-family: 'Cinzel Decorative', Georgia, serif;
-            font-size: 1.15rem;
+            font-family: Georgia, serif;
+            font-size: 1.2rem;
             font-weight: 700;
             color: #fef3c7;
             text-shadow: 0 0 12px rgba(249, 115, 22, 0.35);
@@ -323,8 +443,8 @@
             background: var(--card-inner);
             padding: 15px;
             border-radius: 10px;
-            font-family: 'Cormorant Garamond', Georgia, serif;
-            font-size: 1.05rem;
+            font-family: Georgia, serif;
+            font-size: 1rem;
             line-height: 1.75;
             color: #f3e8ff;
             white-space: pre-line;
@@ -333,7 +453,7 @@
             overflow-y: auto;
         }
 
-        /* Blog Category Filter Bar — Occult Runes */
+        /* Blog Category Filter Bar */
         .category-bar {
             display: flex;
             flex-wrap: wrap;
@@ -368,7 +488,6 @@
             box-shadow: 0 0 18px rgba(249, 115, 22, 0.35);
         }
 
-        /* Category Filtering Logic */
         #cat-bogo:checked ~ .blog-list .blog-post:not([data-cat="bogo"]),
         #cat-baybay:checked ~ .blog-list .blog-post:not([data-cat="baybay"]),
         #cat-videos:checked ~ .blog-list .blog-post:not([data-cat="videos"]),
@@ -376,7 +495,7 @@
             display: none;
         }
 
-        /* Blog Posts — Paranormal Chronicle Cards */
+        /* Blog Posts */
         .blog-list {
             display: flex;
             flex-direction: column;
@@ -390,7 +509,6 @@
             border-radius: 18px;
             padding: 26px;
             box-shadow: 0 12px 34px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.05);
-            backdrop-filter: blur(10px);
         }
         .blog-date {
             font-size: 0.74rem;
@@ -401,8 +519,8 @@
             margin-bottom: 6px;
         }
         .blog-title {
-            font-family: 'Cinzel Decorative', Georgia, serif;
-            font-size: 1.32rem;
+            font-family: Georgia, serif;
+            font-size: 1.35rem;
             font-weight: 700;
             margin-bottom: 12px;
             color: #ffffff;
@@ -592,11 +710,152 @@
             margin-bottom: 6px;
             font-size: 0.85rem;
         }
+
+        /* Accessible site-wide search */
+        .site-search {
+            width: min(94%, 720px);
+            margin: 18px auto 0;
+            text-align: left;
+        }
+        .search-label {
+            display: block;
+            margin: 0 0 7px 4px;
+            color: #fbbf24;
+            font-size: .78rem;
+            font-weight: 800;
+            letter-spacing: .08em;
+            text-transform: uppercase;
+        }
+        .search-control {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 7px 12px;
+            border: 1px solid rgba(251, 191, 36, .42);
+            border-radius: 12px;
+            background: rgba(8, 5, 13, .94);
+            box-shadow: 0 0 18px rgba(34, 197, 94, .10);
+        }
+        .search-control:focus-within {
+            border-color: #fbbf24;
+            box-shadow: 0 0 0 3px rgba(251, 191, 36, .15), 0 0 20px rgba(34, 197, 94, .16);
+        }
+        .search-control input {
+            width: 100%;
+            min-width: 0;
+            border: 0;
+            outline: 0;
+            background: transparent;
+            color: var(--text-main);
+            font: inherit;
+            font-size: .96rem;
+            padding: 8px 2px;
+        }
+        .search-control input::placeholder { color: #a99ab8; }
+        .search-icon { color: #fbbf24; font-size: 1.1rem; }
+        .search-clear {
+            border: 1px solid rgba(251, 191, 36, .35);
+            border-radius: 8px;
+            background: rgba(147, 51, 234, .18);
+            color: #fde68a;
+            padding: 6px 10px;
+            font: inherit;
+            font-size: .78rem;
+            cursor: pointer;
+        }
+        .search-results {
+            display: none;
+            margin-top: 8px;
+            padding: 8px;
+            border: 1px solid rgba(192, 132, 252, .28);
+            border-radius: 12px;
+            background: rgba(8, 5, 13, .98);
+            box-shadow: 0 12px 30px rgba(0,0,0,.55);
+            max-height: 330px;
+            overflow-y: auto;
+        }
+        .search-results.is-visible { display: block; }
+        .search-result {
+            display: block;
+            width: 100%;
+            padding: 10px 11px;
+            border: 0;
+            border-bottom: 1px solid rgba(192, 132, 252, .12);
+            background: transparent;
+            color: var(--text-main);
+            text-align: left;
+            font: inherit;
+            cursor: pointer;
+            border-radius: 8px;
+        }
+        .search-result:last-child { border-bottom: 0; }
+        .search-result:hover, .search-result:focus-visible {
+            background: rgba(147, 51, 234, .18);
+            outline: 1px solid rgba(251, 191, 36, .35);
+        }
+        .search-result strong {
+            display: block;
+            color: #fbbf24;
+            font-size: .88rem;
+        }
+        .search-result span {
+            display: block;
+            margin-top: 3px;
+            color: var(--text-muted);
+            font-size: .78rem;
+            line-height: 1.45;
+        }
+        .search-empty {
+            padding: 12px;
+            color: var(--text-muted);
+            font-size: .86rem;
+        }
+        .skip-link {
+            position: absolute;
+            left: 10px;
+            top: -60px;
+            z-index: 20;
+            padding: 10px 14px;
+            background: #fbbf24;
+            color: #050308;
+            border-radius: 8px;
+            font-weight: 700;
+        }
+        .skip-link:focus { top: 10px; }
+        a:focus-visible, button:focus-visible, summary:focus-visible, .tab-label:focus-visible, .cat-label:focus-visible {
+            outline: 2px solid #fbbf24;
+            outline-offset: 3px;
+        }
+
+        /* Responsive refinements */
+        @media (max-width: 640px) {
+            header { padding: 28px 12px 24px; }
+            header h1 { font-size: clamp(1.65rem, 8vw, 2.5rem); letter-spacing: .035em; }
+            .cover-banner-box { height: clamp(155px, 34vw, 205px); }
+            .nav-tabs { display: flex; width: min(100%, 420px); }
+            .tab-label { flex: 1; padding: 10px 12px; text-align: center; }
+            .container { margin-top: 20px; padding: 0 12px; }
+            .music-grid, .video-news-grid { grid-template-columns: 1fr; }
+            .track-card, .blog-post { padding: 17px; }
+            .video-9-16 { height: min(120vw, 520px); }
+            .tiktok-video-frame { height: min(125vw, 500px); }
+            .site-search { width: 100%; }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                animation-duration: .01ms !important;
+                animation-iteration-count: 1 !important;
+                scroll-behavior: auto !important;
+                transition-duration: .01ms !important;
+            }
+        }
+
     </style>
 </head>
 <body>
 
-    <div class="paranormal-mist"></div>
+    <a class="skip-link" href="#main-content">Skip to content</a>
+    <div class="paranormal-mist" aria-hidden="true"></div>
 
     <input type="radio" name="nav-tab" id="tab-music" checked>
     <input type="radio" name="nav-tab" id="tab-blog">
@@ -612,14 +871,113 @@
             <span class="ember-spark"></span>
         </div>
         <h1>Ryan Comporal Vines</h1>
+
+        <!-- LINE BELOW RYAN COMPORAL VINES -->
+        <hr class="title-divider">
+
+        <!-- BLACK COVER PHOTO BOX WITH UPSIDE-DOWN CROSS, ANIMATED CREEPY EYES & MOVING DUST -->
+        <div class="cover-banner-box" aria-label="Paranormal cover banner">
+            <svg class="cover-scene-svg" viewBox="0 0 720 230" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                    <radialGradient id="eyeSocketGlow" cx="50%" cy="50%" r="50%">
+                        <stop offset="0%" stop-color="#39ff88" stop-opacity="0.9"/>
+                        <stop offset="55%" stop-color="#166534" stop-opacity="0.45"/>
+                        <stop offset="100%" stop-color="#000000" stop-opacity="0"/>
+                    </radialGradient>
+                    <radialGradient id="irisGrad" cx="50%" cy="50%" r="50%">
+                        <stop offset="0%" stop-color="#bbf7d0"/>
+                        <stop offset="35%" stop-color="#22c55e"/>
+                        <stop offset="75%" stop-color="#16a34a"/>
+                        <stop offset="100%" stop-color="#052e16"/>
+                    </radialGradient>
+                    <linearGradient id="crossMetal" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <stop offset="0%" stop-color="#27272a"/>
+                        <stop offset="45%" stop-color="#09090b"/>
+                        <stop offset="70%" stop-color="#3f3f46"/>
+                        <stop offset="100%" stop-color="#000000"/>
+                    </linearGradient>
+                    <clipPath id="leftEyeClip">
+                        <path d="M 190 102 Q 255 52 320 102 Q 255 152 190 102 Z"/>
+                    </clipPath>
+                    <clipPath id="rightEyeClip">
+                        <path d="M 400 102 Q 465 52 530 102 Q 465 152 400 102 Z"/>
+                    </clipPath>
+                </defs>
+
+                <!-- Pitch Black Backdrop -->
+                <rect width="720" height="230" fill="#000000"/>
+
+                <!-- Subtle Occult Circle Behind Eyes -->
+                <circle cx="360" cy="115" r="96" fill="none" stroke="rgba(220, 38, 38, 0.16)" stroke-width="1.2" stroke-dasharray="6 6"/>
+                <circle cx="360" cy="115" r="78" fill="none" stroke="rgba(147, 51, 234, 0.14)" stroke-width="1"/>
+
+                <!-- BIG CREEPY ANIMATED EYES IN THE BACK -->
+                <g class="eye-glow-pulse">
+                    <!-- Eye Socket Ambient Red Glow -->
+                    <ellipse cx="255" cy="102" rx="88" ry="52" fill="url(#eyeSocketGlow)"/>
+                    <ellipse cx="465" cy="102" rx="88" ry="52" fill="url(#eyeSocketGlow)"/>
+
+                    <!-- Left Creepy Eye -->
+                    <g clip-path="url(#leftEyeClip)">
+                        <path d="M 190 102 Q 255 52 320 102 Q 255 152 190 102 Z" fill="#031b0d"/>
+                        <path d="M 196 102 L 218 96 M 202 108 L 222 106 M 314 102 L 292 95 M 308 109 L 288 107" stroke="#166534" stroke-width="1.2" opacity="0.85"/>
+                        <g class="creepy-pupils">
+                            <circle cx="255" cy="102" r="24" fill="url(#irisGrad)"/>
+                            <ellipse cx="255" cy="102" rx="5.5" ry="19" fill="#000000"/>
+                            <circle cx="248" cy="94" r="3" fill="#ffffff" opacity="0.85"/>
+                        </g>
+                    </g>
+                    <path d="M 190 102 Q 255 52 320 102 Q 255 152 190 102 Z" fill="none" stroke="#4ade80" stroke-width="2" opacity="0.85"/>
+
+                    <!-- Right Creepy Eye -->
+                    <g clip-path="url(#rightEyeClip)">
+                        <path d="M 400 102 Q 465 52 530 102 Q 465 152 400 102 Z" fill="#031b0d"/>
+                        <path d="M 406 102 L 428 96 M 412 108 L 432 106 M 524 102 L 502 95 M 518 109 L 498 107" stroke="#166534" stroke-width="1.2" opacity="0.85"/>
+                        <g class="creepy-pupils">
+                            <circle cx="465" cy="102" r="24" fill="url(#irisGrad)"/>
+                            <ellipse cx="465" cy="102" rx="5.5" ry="19" fill="#000000"/>
+                            <circle cx="458" cy="94" r="3" fill="#ffffff" opacity="0.85"/>
+                        </g>
+                    </g>
+                    <path d="M 400 102 Q 465 52 530 102 Q 465 152 400 102 Z" fill="none" stroke="#4ade80" stroke-width="2" opacity="0.85"/>
+
+                    <!-- Blinking Eyelid Layer -->
+                    <rect class="eyelid-blink" x="180" y="50" width="360" height="105" fill="#000000"/>
+                </g>
+
+                <!-- UPSIDE-DOWN CROSS IN THE FOREGROUND -->
+                <g class="cross-aura">
+                    <rect x="347" y="16" width="26" height="198" rx="3" fill="url(#crossMetal)" stroke="#16a34a" stroke-width="1.8"/>
+                    <rect x="296" y="142" width="128" height="24" rx="3" fill="url(#crossMetal)" stroke="#16a34a" stroke-width="1.8"/>
+                    <line x1="360" y1="24" x2="360" y2="206" stroke="rgba(249, 115, 22, 0.55)" stroke-width="1.5"/>
+                    <line x1="304" y1="154" x2="416" y2="154" stroke="rgba(249, 115, 22, 0.55)" stroke-width="1.5"/>
+                </g>
+            </svg>
+
+            <!-- Moving Dust & Smoke Layers -->
+            <div class="cover-smoke-drift"></div>
+            <div class="cover-dust-layer"></div>
+            <div class="cover-dust-layer-2"></div>
+        </div>
+
         <p>Original lyrics penned from scratch, brought to life with AI vocals and the stories behind every track.</p>
         <div class="nav-tabs">
             <label for="tab-music" class="tab-label label-music">✦ Songs &amp; Lyrics</label>
             <label for="tab-blog" class="tab-label label-blog">🕯️ Song Stories &amp; Blog</label>
         </div>
+
+        <div class="site-search" role="search">
+            <label class="search-label" for="site-search-input">Search this website</label>
+            <div class="search-control">
+                <span class="search-icon" aria-hidden="true">⌕</span>
+                <input id="site-search-input" type="search" placeholder="Search songs, lyrics, names, barangays, articles..." autocomplete="off" aria-controls="site-search-results" aria-expanded="false">
+                <button class="search-clear" id="site-search-clear" type="button" aria-label="Clear search">Clear</button>
+            </div>
+            <div class="search-results" id="site-search-results" role="region" aria-live="polite" aria-label="Search results"></div>
+        </div>
     </header>
 
-    <div class="container">
+    <main class="container" id="main-content">
         <!-- MUSIC SECTION -->
         <div id="music-section" class="section">
             <div class="music-grid">
@@ -633,7 +991,7 @@
                         <div class="track-meta">Original Lyrics • AI Vocals &amp; Music</div>
                     </div>
                     <div class="video-9-16">
-                        <iframe src="https://www.tiktok.com/embed/v2/7723797231836368134" allow="encrypted-media;" allowfullscreen></iframe>
+                        <iframe src="https://www.tiktok.com/embed/v2/7723797231836368134" title="TikTok video player" allow="encrypted-media;" allowfullscreen loading="lazy"></iframe>
                     </div>
                     <details class="lyrics-dropdown">
                         <summary>📜 Read Official Lyrics</summary>
@@ -678,7 +1036,7 @@ Your chorus goes here...</div>
                                 <span class="video-news-title">Bogo City Video News Report #1</span>
                             </div>
                             <div class="tiktok-video-frame">
-                                <iframe src="https://www.tiktok.com/embed/v2/7513163579349110037" loading="lazy" allow="encrypted-media;" allowfullscreen></iframe>
+                                <iframe src="https://www.tiktok.com/embed/v2/7513163579349110037" title="TikTok video player" loading="lazy" allow="encrypted-media;" allowfullscreen></iframe>
                             </div>
                         </div>
                         <div class="video-news-item">
@@ -687,7 +1045,7 @@ Your chorus goes here...</div>
                                 <span class="video-news-title">Bogo City Video News Report #2</span>
                             </div>
                             <div class="tiktok-video-frame">
-                                <iframe src="https://www.tiktok.com/embed/v2/7522450600567508225" loading="lazy" allow="encrypted-media;" allowfullscreen></iframe>
+                                <iframe src="https://www.tiktok.com/embed/v2/7522450600567508225" title="TikTok video player" loading="lazy" allow="encrypted-media;" allowfullscreen></iframe>
                             </div>
                         </div>
                         <div class="video-news-item">
@@ -696,7 +1054,7 @@ Your chorus goes here...</div>
                                 <span class="video-news-title">Bogo City Video News Report #3</span>
                             </div>
                             <div class="tiktok-video-frame">
-                                <iframe src="https://www.tiktok.com/embed/v2/7542363687420546311" loading="lazy" allow="encrypted-media;" allowfullscreen></iframe>
+                                <iframe src="https://www.tiktok.com/embed/v2/7542363687420546311" title="TikTok video player" loading="lazy" allow="encrypted-media;" allowfullscreen></iframe>
                             </div>
                         </div>
                         <div class="video-news-item">
@@ -705,7 +1063,7 @@ Your chorus goes here...</div>
                                 <span class="video-news-title">Bogo City Video News Report #4</span>
                             </div>
                             <div class="tiktok-video-frame">
-                                <iframe src="https://www.tiktok.com/embed/v2/7550719235157249288" loading="lazy" allow="encrypted-media;" allowfullscreen></iframe>
+                                <iframe src="https://www.tiktok.com/embed/v2/7550719235157249288" title="TikTok video player" loading="lazy" allow="encrypted-media;" allowfullscreen></iframe>
                             </div>
                         </div>
                         <div class="video-news-item">
@@ -714,7 +1072,7 @@ Your chorus goes here...</div>
                                 <span class="video-news-title">Brgy. Cayang</span>
                             </div>
                             <div class="tiktok-video-frame">
-                                <iframe src="https://www.tiktok.com/embed/v2/7550721231268433160" loading="lazy" allow="encrypted-media;" allowfullscreen></iframe>
+                                <iframe src="https://www.tiktok.com/embed/v2/7550721231268433160" title="TikTok video player" loading="lazy" allow="encrypted-media;" allowfullscreen></iframe>
                             </div>
                         </div>
                         <div class="video-news-item">
@@ -723,7 +1081,7 @@ Your chorus goes here...</div>
                                 <span class="video-news-title">Brgy. Anunang Sur</span>
                             </div>
                             <div class="tiktok-video-frame">
-                                <iframe src="https://www.tiktok.com/embed/v2/7588584631247572231" loading="lazy" allow="encrypted-media;" allowfullscreen></iframe>
+                                <iframe src="https://www.tiktok.com/embed/v2/7588584631247572231" title="TikTok video player" loading="lazy" allow="encrypted-media;" allowfullscreen></iframe>
                             </div>
                         </div>
                         <div class="video-news-item">
@@ -732,7 +1090,7 @@ Your chorus goes here...</div>
                                 <span class="video-news-title">Anak sa Brgy. Kapitan</span>
                             </div>
                             <div class="tiktok-video-frame">
-                                <iframe src="https://www.tiktok.com/embed/v2/7597850743537913095" loading="lazy" allow="encrypted-media;" allowfullscreen></iframe>
+                                <iframe src="https://www.tiktok.com/embed/v2/7597850743537913095" title="TikTok video player" loading="lazy" allow="encrypted-media;" allowfullscreen></iframe>
                             </div>
                         </div>
                         <div class="video-news-item">
@@ -741,7 +1099,7 @@ Your chorus goes here...</div>
                                 <span class="video-news-title">Brgy. Dakit Buybust Operation</span>
                             </div>
                             <div class="tiktok-video-frame">
-                                <iframe src="https://www.tiktok.com/embed/v2/7598213817985780999" loading="lazy" allow="encrypted-media;" allowfullscreen></iframe>
+                                <iframe src="https://www.tiktok.com/embed/v2/7598213817985780999" title="TikTok video player" loading="lazy" allow="encrypted-media;" allowfullscreen></iframe>
                             </div>
                         </div>
                         <div class="video-news-item">
@@ -750,7 +1108,7 @@ Your chorus goes here...</div>
                                 <span class="video-news-title">Ex-Police sa Brgy. Don Pedro</span>
                             </div>
                             <div class="tiktok-video-frame">
-                                <iframe src="https://www.tiktok.com/embed/v2/7598468359616810247" loading="lazy" allow="encrypted-media;" allowfullscreen></iframe>
+                                <iframe src="https://www.tiktok.com/embed/v2/7598468359616810247" title="TikTok video player" loading="lazy" allow="encrypted-media;" allowfullscreen></iframe>
                             </div>
                         </div>
                         <div class="video-news-item">
@@ -759,7 +1117,7 @@ Your chorus goes here...</div>
                                 <span class="video-news-title">Nihilak sa Brgy. Dakit</span>
                             </div>
                             <div class="tiktok-video-frame">
-                                <iframe src="https://www.tiktok.com/embed/v2/7598474064491056391" loading="lazy" allow="encrypted-media;" allowfullscreen></iframe>
+                                <iframe src="https://www.tiktok.com/embed/v2/7598474064491056391" title="TikTok video player" loading="lazy" allow="encrypted-media;" allowfullscreen></iframe>
                             </div>
                         </div>
                         <div class="video-news-item">
@@ -768,7 +1126,7 @@ Your chorus goes here...</div>
                                 <span class="video-news-title">Brgy. Libertad</span>
                             </div>
                             <div class="tiktok-video-frame">
-                                <iframe src="https://www.tiktok.com/embed/v2/7600428423206456584" loading="lazy" allow="encrypted-media;" allowfullscreen></iframe>
+                                <iframe src="https://www.tiktok.com/embed/v2/7600428423206456584" title="TikTok video player" loading="lazy" allow="encrypted-media;" allowfullscreen></iframe>
                             </div>
                         </div>
                         <div class="video-news-item">
@@ -777,7 +1135,7 @@ Your chorus goes here...</div>
                                 <span class="video-news-title">Brgy. Sambag</span>
                             </div>
                             <div class="tiktok-video-frame">
-                                <iframe src="https://www.tiktok.com/embed/v2/7602241692380499218" loading="lazy" allow="encrypted-media;" allowfullscreen></iframe>
+                                <iframe src="https://www.tiktok.com/embed/v2/7602241692380499218" title="TikTok video player" loading="lazy" allow="encrypted-media;" allowfullscreen></iframe>
                             </div>
                         </div>
                         <div class="video-news-item">
@@ -786,7 +1144,7 @@ Your chorus goes here...</div>
                                 <span class="video-news-title">Brgy. Taytayan</span>
                             </div>
                             <div class="tiktok-video-frame">
-                                <iframe src="https://www.tiktok.com/embed/v2/7604763763648072967" loading="lazy" allow="encrypted-media;" allowfullscreen></iframe>
+                                <iframe src="https://www.tiktok.com/embed/v2/7604763763648072967" title="TikTok video player" loading="lazy" allow="encrypted-media;" allowfullscreen></iframe>
                             </div>
                         </div>
                         <div class="video-news-item">
@@ -795,7 +1153,7 @@ Your chorus goes here...</div>
                                 <span class="video-news-title">Father and Son Duo</span>
                             </div>
                             <div class="tiktok-video-frame">
-                                <iframe src="https://www.tiktok.com/embed/v2/7606583921681370375" loading="lazy" allow="encrypted-media;" allowfullscreen></iframe>
+                                <iframe src="https://www.tiktok.com/embed/v2/7606583921681370375" title="TikTok video player" loading="lazy" allow="encrypted-media;" allowfullscreen></iframe>
                             </div>
                         </div>
                         <div class="video-news-item">
@@ -804,7 +1162,7 @@ Your chorus goes here...</div>
                                 <span class="video-news-title">Usa ka lalake og usa ka Minor</span>
                             </div>
                             <div class="tiktok-video-frame">
-                                <iframe src="https://www.tiktok.com/embed/v2/7614852857220582663" loading="lazy" allow="encrypted-media;" allowfullscreen></iframe>
+                                <iframe src="https://www.tiktok.com/embed/v2/7614852857220582663" title="TikTok video player" loading="lazy" allow="encrypted-media;" allowfullscreen></iframe>
                             </div>
                         </div>
                         <div class="video-news-item">
@@ -813,7 +1171,7 @@ Your chorus goes here...</div>
                                 <span class="video-news-title">Brgy. Banban</span>
                             </div>
                             <div class="tiktok-video-frame">
-                                <iframe src="https://www.tiktok.com/embed/v2/7617297162535177479" loading="lazy" allow="encrypted-media;" allowfullscreen></iframe>
+                                <iframe src="https://www.tiktok.com/embed/v2/7617297162535177479" title="TikTok video player" loading="lazy" allow="encrypted-media;" allowfullscreen></iframe>
                             </div>
                         </div>
                         <div class="video-news-item">
@@ -822,7 +1180,7 @@ Your chorus goes here...</div>
                                 <span class="video-news-title">Brgy. Taytayan Carl Jugan</span>
                             </div>
                             <div class="tiktok-video-frame">
-                                <iframe src="https://www.tiktok.com/embed/v2/7617826384383102216" loading="lazy" allow="encrypted-media;" allowfullscreen></iframe>
+                                <iframe src="https://www.tiktok.com/embed/v2/7617826384383102216" title="TikTok video player" loading="lazy" allow="encrypted-media;" allowfullscreen></iframe>
                             </div>
                         </div>
                         <div class="video-news-item">
@@ -831,7 +1189,7 @@ Your chorus goes here...</div>
                                 <span class="video-news-title">Brgy. Lapaz (Alyas Art Brgy. Tanod)</span>
                             </div>
                             <div class="tiktok-video-frame">
-                                <iframe src="https://www.tiktok.com/embed/v2/7622950519375432968" loading="lazy" allow="encrypted-media;" allowfullscreen></iframe>
+                                <iframe src="https://www.tiktok.com/embed/v2/7622950519375432968" title="TikTok video player" loading="lazy" allow="encrypted-media;" allowfullscreen></iframe>
                             </div>
                         </div>
                         <div class="video-news-item">
@@ -840,7 +1198,7 @@ Your chorus goes here...</div>
                                 <span class="video-news-title">Brgy. Lapaz (Alyas Art Brgy. Tanod 2)</span>
                             </div>
                             <div class="tiktok-video-frame">
-                                <iframe src="https://www.tiktok.com/embed/v2/7623693220840574216" loading="lazy" allow="encrypted-media;" allowfullscreen></iframe>
+                                <iframe src="https://www.tiktok.com/embed/v2/7623693220840574216" title="TikTok video player" loading="lazy" allow="encrypted-media;" allowfullscreen></iframe>
                             </div>
                         </div>
                         <div class="video-news-item">
@@ -849,7 +1207,7 @@ Your chorus goes here...</div>
                                 <span class="video-news-title">MANAG-AGAW</span>
                             </div>
                             <div class="tiktok-video-frame">
-                                <iframe src="https://www.tiktok.com/embed/v2/7627427751720520967" loading="lazy" allow="encrypted-media;" allowfullscreen></iframe>
+                                <iframe src="https://www.tiktok.com/embed/v2/7627427751720520967" title="TikTok video player" loading="lazy" allow="encrypted-media;" allowfullscreen></iframe>
                             </div>
                         </div>
                         <div class="video-news-item">
@@ -858,7 +1216,7 @@ Your chorus goes here...</div>
                                 <span class="video-news-title">Handler sa Manok sa Bogo</span>
                             </div>
                             <div class="tiktok-video-frame">
-                                <iframe src="https://www.tiktok.com/embed/v2/7627429960981941522" loading="lazy" allow="encrypted-media;" allowfullscreen></iframe>
+                                <iframe src="https://www.tiktok.com/embed/v2/7627429960981941522" title="TikTok video player" loading="lazy" allow="encrypted-media;" allowfullscreen></iframe>
                             </div>
                         </div>
                         <div class="video-news-item">
@@ -867,7 +1225,7 @@ Your chorus goes here...</div>
                                 <span class="video-news-title">Brgy. Sambag</span>
                             </div>
                             <div class="tiktok-video-frame">
-                                <iframe src="https://www.tiktok.com/embed/v2/7633309389469895943" loading="lazy" allow="encrypted-media;" allowfullscreen></iframe>
+                                <iframe src="https://www.tiktok.com/embed/v2/7633309389469895943" title="TikTok video player" loading="lazy" allow="encrypted-media;" allowfullscreen></iframe>
                             </div>
                         </div>
                         <div class="video-news-item">
@@ -883,7 +1241,7 @@ Your chorus goes here...</div>
                                 <span class="video-news-title">Brgy. Santo Niño</span>
                             </div>
                             <div class="tiktok-video-frame">
-                                <iframe src="https://www.tiktok.com/embed/v2/7638659969314835719" loading="lazy" allow="encrypted-media;" allowfullscreen></iframe>
+                                <iframe src="https://www.tiktok.com/embed/v2/7638659969314835719" title="TikTok video player" loading="lazy" allow="encrypted-media;" allowfullscreen></iframe>
                             </div>
                         </div>
                         <div class="video-news-item">
@@ -892,7 +1250,7 @@ Your chorus goes here...</div>
                                 <span class="video-news-title">Brgy. Odlot</span>
                             </div>
                             <div class="tiktok-video-frame">
-                                <iframe src="https://www.tiktok.com/embed/v2/7640648547943107848" loading="lazy" allow="encrypted-media;" allowfullscreen></iframe>
+                                <iframe src="https://www.tiktok.com/embed/v2/7640648547943107848" title="TikTok video player" loading="lazy" allow="encrypted-media;" allowfullscreen></iframe>
                             </div>
                         </div>
                         <div class="video-news-item">
@@ -901,7 +1259,7 @@ Your chorus goes here...</div>
                                 <span class="video-news-title">Brgy. Santo Rosaryo</span>
                             </div>
                             <div class="tiktok-video-frame">
-                                <iframe src="https://www.tiktok.com/embed/v2/7655986027869277447" loading="lazy" allow="encrypted-media;" allowfullscreen></iframe>
+                                <iframe src="https://www.tiktok.com/embed/v2/7655986027869277447" title="TikTok video player" loading="lazy" allow="encrypted-media;" allowfullscreen></iframe>
                             </div>
                         </div>
                         <div class="video-news-item">
@@ -910,7 +1268,7 @@ Your chorus goes here...</div>
                                 <span class="video-news-title">Brgy. Odlot (Minor)</span>
                             </div>
                             <div class="tiktok-video-frame">
-                                <iframe src="https://www.tiktok.com/embed/v2/7659830414017711367" loading="lazy" allow="encrypted-media;" allowfullscreen></iframe>
+                                <iframe src="https://www.tiktok.com/embed/v2/7659830414017711367" title="TikTok video player" loading="lazy" allow="encrypted-media;" allowfullscreen></iframe>
                             </div>
                         </div>
                         <div class="video-news-item">
@@ -919,7 +1277,7 @@ Your chorus goes here...</div>
                                 <span class="video-news-title">Brgy. Dakit Alyas Mart (Near Captain House)</span>
                             </div>
                             <div class="tiktok-video-frame">
-                                <iframe src="https://www.tiktok.com/embed/v2/7663320730691570951" loading="lazy" allow="encrypted-media;" allowfullscreen></iframe>
+                                <iframe src="https://www.tiktok.com/embed/v2/7663320730691570951" title="TikTok video player" loading="lazy" allow="encrypted-media;" allowfullscreen></iframe>
                             </div>
                         </div>
                         <div class="video-news-item">
@@ -928,7 +1286,7 @@ Your chorus goes here...</div>
                                 <span class="video-news-title">Brgy. Odlot</span>
                             </div>
                             <div class="tiktok-video-frame">
-                                <iframe src="https://www.tiktok.com/embed/v2/7670728315409353992" loading="lazy" allow="encrypted-media;" allowfullscreen></iframe>
+                                <iframe src="https://www.tiktok.com/embed/v2/7670728315409353992" title="TikTok video player" loading="lazy" allow="encrypted-media;" allowfullscreen></iframe>
                             </div>
                         </div>
                         <div class="video-news-item">
@@ -937,7 +1295,7 @@ Your chorus goes here...</div>
                                 <span class="video-news-title">Brgy. Libertad</span>
                             </div>
                             <div class="tiktok-video-frame">
-                                <iframe src="https://www.tiktok.com/embed/v2/7674522913571196168" loading="lazy" allow="encrypted-media;" allowfullscreen></iframe>
+                                <iframe src="https://www.tiktok.com/embed/v2/7674522913571196168" title="TikTok video player" loading="lazy" allow="encrypted-media;" allowfullscreen></iframe>
                             </div>
                         </div>
                         <div class="video-news-item">
@@ -946,7 +1304,7 @@ Your chorus goes here...</div>
                                 <span class="video-news-title">Brgy. Dakit (Construction Worker)</span>
                             </div>
                             <div class="tiktok-video-frame">
-                                <iframe src="https://www.tiktok.com/embed/v2/7676389894570167559" loading="lazy" allow="encrypted-media;" allowfullscreen></iframe>
+                                <iframe src="https://www.tiktok.com/embed/v2/7676389894570167559" title="TikTok video player" loading="lazy" allow="encrypted-media;" allowfullscreen></iframe>
                             </div>
                         </div>
                         <div class="video-news-item">
@@ -955,7 +1313,7 @@ Your chorus goes here...</div>
                                 <span class="video-news-title">Brgy. Nailon</span>
                             </div>
                             <div class="tiktok-video-frame">
-                                <iframe src="https://www.tiktok.com/embed/v2/7679420757155269896" loading="lazy" allow="encrypted-media;" allowfullscreen></iframe>
+                                <iframe src="https://www.tiktok.com/embed/v2/7679420757155269896" title="TikTok video player" loading="lazy" allow="encrypted-media;" allowfullscreen></iframe>
                             </div>
                         </div>
                         <div class="video-news-item">
@@ -964,7 +1322,7 @@ Your chorus goes here...</div>
                                 <span class="video-news-title">Brgy. Bungtod</span>
                             </div>
                             <div class="tiktok-video-frame">
-                                <iframe src="https://www.tiktok.com/embed/v2/7681506934511406344" loading="lazy" allow="encrypted-media;" allowfullscreen></iframe>
+                                <iframe src="https://www.tiktok.com/embed/v2/7681506934511406344" title="TikTok video player" loading="lazy" allow="encrypted-media;" allowfullscreen></iframe>
                             </div>
                         </div>
                         <div class="video-news-item">
@@ -973,7 +1331,7 @@ Your chorus goes here...</div>
                                 <span class="video-news-title">Brgy. Gairan</span>
                             </div>
                             <div class="tiktok-video-frame">
-                                <iframe src="https://www.tiktok.com/embed/v2/7690733283256110344" loading="lazy" allow="encrypted-media;" allowfullscreen></iframe>
+                                <iframe src="https://www.tiktok.com/embed/v2/7690733283256110344" title="TikTok video player" loading="lazy" allow="encrypted-media;" allowfullscreen></iframe>
                             </div>
                         </div>
                         <div class="video-news-item">
@@ -982,7 +1340,7 @@ Your chorus goes here...</div>
                                 <span class="video-news-title">MAGLIVE IN</span>
                             </div>
                             <div class="tiktok-video-frame">
-                                <iframe src="https://www.tiktok.com/embed/v2/7692238510765477127" loading="lazy" allow="encrypted-media;" allowfullscreen></iframe>
+                                <iframe src="https://www.tiktok.com/embed/v2/7692238510765477127" title="TikTok video player" loading="lazy" allow="encrypted-media;" allowfullscreen></iframe>
                             </div>
                         </div>
                         <div class="video-news-item">
@@ -991,7 +1349,7 @@ Your chorus goes here...</div>
                                 <span class="video-news-title">FORMER CBBPAT of Bogo City, Cebu</span>
                             </div>
                             <div class="tiktok-video-frame">
-                                <iframe src="https://www.tiktok.com/embed/v2/7698553462694382900" loading="lazy" allow="encrypted-media;" allowfullscreen></iframe>
+                                <iframe src="https://www.tiktok.com/embed/v2/7698553462694382900" title="TikTok video player" loading="lazy" allow="encrypted-media;" allowfullscreen></iframe>
                             </div>
                         </div>
                         <div class="video-news-item">
@@ -1000,7 +1358,7 @@ Your chorus goes here...</div>
                                 <span class="video-news-title">Brgy. Sambag</span>
                             </div>
                             <div class="tiktok-video-frame">
-                                <iframe src="https://www.tiktok.com/embed/v2/7703201009299885330" loading="lazy" allow="encrypted-media;" allowfullscreen></iframe>
+                                <iframe src="https://www.tiktok.com/embed/v2/7703201009299885330" title="TikTok video player" loading="lazy" allow="encrypted-media;" allowfullscreen></iframe>
                             </div>
                         </div>
                         <div class="video-news-item">
@@ -1009,7 +1367,7 @@ Your chorus goes here...</div>
                                 <span class="video-news-title">Brgy. Dakit</span>
                             </div>
                             <div class="tiktok-video-frame">
-                                <iframe src="https://www.tiktok.com/embed/v2/7709328651417865490" loading="lazy" allow="encrypted-media;" allowfullscreen></iframe>
+                                <iframe src="https://www.tiktok.com/embed/v2/7709328651417865490" title="TikTok video player" loading="lazy" allow="encrypted-media;" allowfullscreen></iframe>
                             </div>
                         </div>
                         <div class="video-news-item">
@@ -1018,7 +1376,7 @@ Your chorus goes here...</div>
                                 <span class="video-news-title">Brgy. Dakit</span>
                             </div>
                             <div class="tiktok-video-frame">
-                                <iframe src="https://www.tiktok.com/embed/v2/7713568385086360840" loading="lazy" allow="encrypted-media;" allowfullscreen></iframe>
+                                <iframe src="https://www.tiktok.com/embed/v2/7713568385086360840" title="TikTok video player" loading="lazy" allow="encrypted-media;" allowfullscreen></iframe>
                             </div>
                         </div>
                     </div>
@@ -1145,12 +1503,149 @@ Your chorus goes here...</div>
 
             </div>
         </div>
-    </div>
+    </main>
 
     <footer>
         <div class="footer-sigil">☽ ✦ ☾</div>
         <p>All Lyrics &amp; Blog Posts © 2026 Ryan Comporal Vines. All Rights Reserved.</p>
     </footer>
+
+
+<script>
+(() => {
+    "use strict";
+
+    const input = document.getElementById("site-search-input");
+    const results = document.getElementById("site-search-results");
+    const clearButton = document.getElementById("site-search-clear");
+    if (!input || !results || !clearButton) return;
+
+    const searchableSelectors = [
+        ".track-card",
+        ".video-news-item",
+        ".record-card",
+        ".blog-post"
+    ];
+
+    const searchableItems = [];
+    searchableSelectors.forEach((selector) => {
+        document.querySelectorAll(selector).forEach((element) => {
+            const text = (element.textContent || "").replace(/\s+/g, " ").trim();
+            if (!text) return;
+            searchableItems.push({ element, text, normalized: text.toLocaleLowerCase() });
+        });
+    });
+
+    function getHeading(element) {
+        const heading = element.querySelector(".track-title, .video-news-title, .record-name, .blog-title");
+        if (heading) return heading.textContent.trim();
+        return element.querySelector(".blog-date")?.textContent.trim() || "Website content";
+    }
+
+    function getSectionLabel(element) {
+        if (element.closest("#music-section")) return "Songs & Lyrics";
+        const post = element.closest(".blog-post");
+        if (post) {
+            const cat = post.dataset.cat;
+            if (cat === "videos") return "Bogo City Video News";
+            if (cat === "bogo") return "Bogo City Compilation";
+            if (cat === "baybay") return "Baybay City, Leyte";
+            if (cat === "stories") return "Song Stories";
+        }
+        return "Website";
+    }
+
+    function makeSnippet(text, query) {
+        const lower = text.toLocaleLowerCase();
+        const index = lower.indexOf(query);
+        if (index < 0) return text.slice(0, 135) + (text.length > 135 ? "…" : "");
+        const start = Math.max(0, index - 48);
+        const end = Math.min(text.length, index + query.length + 88);
+        return (start > 0 ? "…" : "") + text.slice(start, end) + (end < text.length ? "…" : "");
+    }
+
+    function showResults() {
+        const query = input.value.trim().toLocaleLowerCase();
+        results.replaceChildren();
+
+        if (!query) {
+            results.classList.remove("is-visible");
+            input.setAttribute("aria-expanded", "false");
+            return;
+        }
+
+        const matches = searchableItems.filter((item) => item.normalized.includes(query)).slice(0, 30);
+        results.classList.add("is-visible");
+        input.setAttribute("aria-expanded", "true");
+
+        if (!matches.length) {
+            const empty = document.createElement("div");
+            empty.className = "search-empty";
+            empty.textContent = 'No matches found for "' + input.value.trim() + '". Try another keyword.';
+            results.appendChild(empty);
+            return;
+        }
+
+        const count = document.createElement("div");
+        count.className = "search-empty";
+        count.textContent = matches.length + (matches.length === 30 ? "+" : "") + " result(s) found";
+        results.appendChild(count);
+
+        matches.forEach((item) => {
+            const button = document.createElement("button");
+            button.type = "button";
+            button.className = "search-result";
+
+            const title = document.createElement("strong");
+            title.textContent = getHeading(item.element) + " · " + getSectionLabel(item.element);
+            const snippet = document.createElement("span");
+            snippet.textContent = makeSnippet(item.text, query);
+
+            button.append(title, snippet);
+            button.addEventListener("click", () => {
+                const musicSection = item.element.closest("#music-section");
+                if (musicSection) {
+                    document.getElementById("tab-music").checked = true;
+                } else {
+                    document.getElementById("tab-blog").checked = true;
+                    const post = item.element.closest(".blog-post");
+                    if (post) {
+                        const allCategory = document.getElementById("cat-all");
+                        if (allCategory) allCategory.checked = true;
+                    }
+                }
+
+                results.classList.remove("is-visible");
+                input.setAttribute("aria-expanded", "false");
+                item.element.scrollIntoView({ behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "center" });
+                item.element.setAttribute("tabindex", "-1");
+                item.element.focus({ preventScroll: true });
+            });
+            results.appendChild(button);
+        });
+    }
+
+    input.addEventListener("input", showResults);
+    input.addEventListener("keydown", (event) => {
+        if (event.key === "Escape") {
+            input.value = "";
+            showResults();
+            input.blur();
+        }
+    });
+    clearButton.addEventListener("click", () => {
+        input.value = "";
+        showResults();
+        input.focus();
+    });
+    document.addEventListener("click", (event) => {
+        if (!event.target.closest(".site-search")) {
+            results.classList.remove("is-visible");
+            input.setAttribute("aria-expanded", "false");
+        }
+    });
+})();
+</script>
 
 </body>
 </html>
