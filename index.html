@@ -2711,34 +2711,12 @@ Your chorus goes here...</div>
     });
 })();
 
-    // TikTok embeds are loaded lazily so their real cover image can appear under
-    // a transparent tap layer. Tapping removes the layer and reveals the player.
-    // Other external video players retain the original click-to-load behavior.
-    document.querySelectorAll('.lazy-video-placeholder[data-video-src*="tiktok.com/embed/v2/"]').forEach((placeholder) => {
-        const src = placeholder.dataset.videoSrc;
-        if (!src) return;
-
-        const iframe = document.createElement("iframe");
-        iframe.className = "tiktok-preview-frame";
-        iframe.src = src;
-        iframe.title = placeholder.dataset.videoTitle || "TikTok video preview";
-        iframe.loading = "lazy";
-        iframe.allow = "encrypted-media; picture-in-picture;";
-        iframe.allowFullscreen = true;
-        iframe.referrerPolicy = "strict-origin-when-cross-origin";
-        placeholder.parentElement.insertBefore(iframe, placeholder);
-        placeholder.classList.add("tiktok-overlay");
-        placeholder.setAttribute("aria-label", "Tap to open and play " + (placeholder.dataset.videoTitle || "TikTok video"));
-    });
-
+    // All external video players load only after the visitor taps the placeholder.
+    // This avoids creating TikTok/YouTube iframes during page load, including
+    // inside Facebook's in-app browser.
     document.addEventListener("click", (event) => {
         const placeholder = event.target.closest(".lazy-video-placeholder");
         if (!placeholder || placeholder.disabled) return;
-
-        if (placeholder.classList.contains("tiktok-overlay")) {
-            placeholder.remove();
-            return;
-        }
 
         const src = placeholder.dataset.videoSrc;
         if (!src) return;
@@ -2747,9 +2725,7 @@ Your chorus goes here...</div>
         iframe.src = src;
         iframe.title = placeholder.dataset.videoTitle || "Embedded video";
         iframe.loading = "eager";
-        iframe.allow = src.includes("youtube-nocookie.com")
-            ? "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-            : "encrypted-media;";
+        iframe.allow = "encrypted-media; picture-in-picture;";
         iframe.allowFullscreen = true;
         iframe.referrerPolicy = "strict-origin-when-cross-origin";
         iframe.style.width = "100%";
