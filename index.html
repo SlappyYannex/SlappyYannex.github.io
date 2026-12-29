@@ -857,6 +857,150 @@
             }
         }
 
+
+
+        /* Range 999 report cards with credited archival news photos */
+        .range999-report-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 14px;
+            margin: 14px 0 20px;
+        }
+        .range999-report-card {
+            display: flex;
+            flex-direction: column;
+            min-width: 0;
+            overflow: hidden;
+            color: #f3e8ff;
+            text-decoration: none;
+            background: rgba(17, 10, 28, 0.82);
+            border: 1px solid rgba(192, 132, 252, 0.28);
+            border-radius: 13px;
+            box-shadow: 0 8px 22px rgba(0, 0, 0, 0.28);
+            transition: transform .2s ease, border-color .2s ease, box-shadow .2s ease;
+        }
+        .range999-report-card:hover {
+            transform: translateY(-3px);
+            border-color: rgba(251, 191, 36, 0.62);
+            box-shadow: 0 12px 26px rgba(0, 0, 0, 0.4), 0 0 16px rgba(168, 85, 247, 0.15);
+        }
+        .range999-report-card img {
+            display: block;
+            width: 100%;
+            height: 172px;
+            object-fit: cover;
+            object-position: center 28%;
+            background: #09060f;
+        }
+        .range999-report-card-body { padding: 12px 13px 8px; }
+        .range999-report-card strong {
+            display: block;
+            color: #fde68a;
+            font-size: .9rem;
+            line-height: 1.45;
+        }
+        .range999-report-card .report-date {
+            display: block;
+            margin-top: 5px;
+            color: #c4b5fd;
+            font-size: .76rem;
+        }
+        .range999-report-card .photo-credit {
+            display: block;
+            padding: 0 13px 11px;
+            color: #a78bfa;
+            font-size: .7rem;
+        }
+        .range999-report-card .photo-credit a {
+            color: #c4b5fd;
+            text-decoration: underline;
+            text-underline-offset: 2px;
+        }
+        .range999-family-links { margin-top: 12px; }
+        @media (max-width: 640px) {
+            .range999-report-grid { grid-template-columns: 1fr; gap: 12px; }
+            .range999-report-card { display: grid; grid-template-columns: 116px minmax(0, 1fr); grid-template-rows: 1fr auto; }
+            .range999-report-card img { grid-row: 1 / span 2; height: 100%; min-height: 126px; }
+            .range999-report-card-body { padding: 11px 11px 4px; }
+            .range999-report-card .photo-credit { padding: 0 11px 10px; }
+        }
+
+        /* Click-to-load video placeholders: no third-party player starts on page load. */
+        .lazy-video-placeholder {
+            appearance: none;
+            -webkit-appearance: none;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            width: 100%;
+            height: 100%;
+            min-height: 180px;
+            padding: 24px;
+            border: 1px solid rgba(192, 132, 252, 0.28);
+            border-radius: inherit;
+            background:
+                radial-gradient(ellipse at center, rgba(126, 34, 206, 0.28), transparent 68%),
+                linear-gradient(145deg, #10091b, #050308 72%);
+            color: #f3e8ff;
+            font: inherit;
+            text-align: center;
+            cursor: pointer;
+            overflow: hidden;
+        }
+        .lazy-video-placeholder:focus-visible {
+            outline: 3px solid #fbbf24;
+            outline-offset: -4px;
+        }
+        .lazy-video-placeholder:hover .lazy-video-play {
+            transform: scale(1.08);
+            box-shadow: 0 0 30px rgba(249, 115, 22, 0.55);
+        }
+        .lazy-video-play {
+            display: grid;
+            place-items: center;
+            width: 66px;
+            height: 66px;
+            padding-left: 5px;
+            border: 2px solid rgba(251, 191, 36, 0.8);
+            border-radius: 50%;
+            background: linear-gradient(145deg, #9333ea, #c2410c);
+            color: #fff;
+            font-size: 25px;
+            line-height: 1;
+            box-shadow: 0 0 22px rgba(147, 51, 234, 0.35);
+            transition: transform .2s ease, box-shadow .2s ease;
+        }
+        .lazy-video-label {
+            color: #fde68a;
+            font-size: .88rem;
+            font-weight: 700;
+            letter-spacing: .03em;
+        }
+        .video-9-16 > .lazy-video-placeholder,
+        .tiktok-video-frame > .lazy-video-placeholder {
+            position: absolute;
+            inset: 0;
+        }
+        .lazy-video-placeholder.is-loading {
+            cursor: wait;
+            opacity: .75;
+        }
+        .lazy-video-placeholder.is-loading .lazy-video-play {
+            animation: lazyVideoPulse 1s ease-in-out infinite alternate;
+        }
+        @keyframes lazyVideoPulse {
+            from { transform: scale(.94); opacity: .75; }
+            to { transform: scale(1.04); opacity: 1; }
+        }
+        .video-9-16 > iframe,
+        .tiktok-video-frame > iframe,
+        .lazy-video-youtube + iframe {
+            display: block;
+        }
+
     </style>
 </head>
 <body>
@@ -998,7 +1142,7 @@
                         <div class="track-meta">Original Lyrics • AI Vocals &amp; Music</div>
                     </div>
                     <div class="video-9-16">
-                        <iframe src="https://www.tiktok.com/embed/v2/7723797231836368134" title="TikTok video player" allow="encrypted-media;" allowfullscreen loading="lazy"></iframe>
+                        <button class="lazy-video-placeholder" type="button" data-video-src="https://www.tiktok.com/embed/v2/7723797231836368134" data-video-title="TikTok video player" aria-label="Play TikTok video player"><span class="lazy-video-play" aria-hidden="true">▶</span><span class="lazy-video-label">Tap to load video</span></button>
                     </div>
                     <details class="lyrics-dropdown">
                         <summary>📜 Read Official Lyrics</summary>
@@ -1045,7 +1189,7 @@ Your chorus goes here...</div>
                                 <span class="video-news-title">Bogo City Video News Report #1</span>
                             </div>
                             <div class="tiktok-video-frame">
-                                <iframe src="https://www.tiktok.com/embed/v2/7513163579349110037" title="TikTok video player" loading="lazy" allow="encrypted-media;" allowfullscreen></iframe>
+                                <button class="lazy-video-placeholder" type="button" data-video-src="https://www.tiktok.com/embed/v2/7513163579349110037" data-video-title="TikTok video player" aria-label="Play TikTok video player"><span class="lazy-video-play" aria-hidden="true">▶</span><span class="lazy-video-label">Tap to load video</span></button>
                             </div>
                         </div>
                         <div class="video-news-item">
@@ -1054,7 +1198,7 @@ Your chorus goes here...</div>
                                 <span class="video-news-title">Bogo City Video News Report #2</span>
                             </div>
                             <div class="tiktok-video-frame">
-                                <iframe src="https://www.tiktok.com/embed/v2/7522450600567508225" title="TikTok video player" loading="lazy" allow="encrypted-media;" allowfullscreen></iframe>
+                                <button class="lazy-video-placeholder" type="button" data-video-src="https://www.tiktok.com/embed/v2/7522450600567508225" data-video-title="TikTok video player" aria-label="Play TikTok video player"><span class="lazy-video-play" aria-hidden="true">▶</span><span class="lazy-video-label">Tap to load video</span></button>
                             </div>
                         </div>
                         <div class="video-news-item">
@@ -1063,7 +1207,7 @@ Your chorus goes here...</div>
                                 <span class="video-news-title">Bogo City Video News Report #3</span>
                             </div>
                             <div class="tiktok-video-frame">
-                                <iframe src="https://www.tiktok.com/embed/v2/7542363687420546311" title="TikTok video player" loading="lazy" allow="encrypted-media;" allowfullscreen></iframe>
+                                <button class="lazy-video-placeholder" type="button" data-video-src="https://www.tiktok.com/embed/v2/7542363687420546311" data-video-title="TikTok video player" aria-label="Play TikTok video player"><span class="lazy-video-play" aria-hidden="true">▶</span><span class="lazy-video-label">Tap to load video</span></button>
                             </div>
                         </div>
                         <div class="video-news-item">
@@ -1072,7 +1216,7 @@ Your chorus goes here...</div>
                                 <span class="video-news-title">Bogo City Video News Report #4</span>
                             </div>
                             <div class="tiktok-video-frame">
-                                <iframe src="https://www.tiktok.com/embed/v2/7550719235157249288" title="TikTok video player" loading="lazy" allow="encrypted-media;" allowfullscreen></iframe>
+                                <button class="lazy-video-placeholder" type="button" data-video-src="https://www.tiktok.com/embed/v2/7550719235157249288" data-video-title="TikTok video player" aria-label="Play TikTok video player"><span class="lazy-video-play" aria-hidden="true">▶</span><span class="lazy-video-label">Tap to load video</span></button>
                             </div>
                         </div>
                         <div class="video-news-item">
@@ -1081,7 +1225,7 @@ Your chorus goes here...</div>
                                 <span class="video-news-title">Brgy. Cayang</span>
                             </div>
                             <div class="tiktok-video-frame">
-                                <iframe src="https://www.tiktok.com/embed/v2/7550721231268433160" title="TikTok video player" loading="lazy" allow="encrypted-media;" allowfullscreen></iframe>
+                                <button class="lazy-video-placeholder" type="button" data-video-src="https://www.tiktok.com/embed/v2/7550721231268433160" data-video-title="TikTok video player" aria-label="Play TikTok video player"><span class="lazy-video-play" aria-hidden="true">▶</span><span class="lazy-video-label">Tap to load video</span></button>
                             </div>
                         </div>
                         <div class="video-news-item">
@@ -1090,7 +1234,7 @@ Your chorus goes here...</div>
                                 <span class="video-news-title">Brgy. Anunang Sur</span>
                             </div>
                             <div class="tiktok-video-frame">
-                                <iframe src="https://www.tiktok.com/embed/v2/7588584631247572231" title="TikTok video player" loading="lazy" allow="encrypted-media;" allowfullscreen></iframe>
+                                <button class="lazy-video-placeholder" type="button" data-video-src="https://www.tiktok.com/embed/v2/7588584631247572231" data-video-title="TikTok video player" aria-label="Play TikTok video player"><span class="lazy-video-play" aria-hidden="true">▶</span><span class="lazy-video-label">Tap to load video</span></button>
                             </div>
                         </div>
                         <div class="video-news-item">
@@ -1099,7 +1243,7 @@ Your chorus goes here...</div>
                                 <span class="video-news-title">Anak sa Brgy. Kapitan</span>
                             </div>
                             <div class="tiktok-video-frame">
-                                <iframe src="https://www.tiktok.com/embed/v2/7597850743537913095" title="TikTok video player" loading="lazy" allow="encrypted-media;" allowfullscreen></iframe>
+                                <button class="lazy-video-placeholder" type="button" data-video-src="https://www.tiktok.com/embed/v2/7597850743537913095" data-video-title="TikTok video player" aria-label="Play TikTok video player"><span class="lazy-video-play" aria-hidden="true">▶</span><span class="lazy-video-label">Tap to load video</span></button>
                             </div>
                         </div>
                         <div class="video-news-item">
@@ -1108,7 +1252,7 @@ Your chorus goes here...</div>
                                 <span class="video-news-title">Brgy. Dakit Buybust Operation</span>
                             </div>
                             <div class="tiktok-video-frame">
-                                <iframe src="https://www.tiktok.com/embed/v2/7598213817985780999" title="TikTok video player" loading="lazy" allow="encrypted-media;" allowfullscreen></iframe>
+                                <button class="lazy-video-placeholder" type="button" data-video-src="https://www.tiktok.com/embed/v2/7598213817985780999" data-video-title="TikTok video player" aria-label="Play TikTok video player"><span class="lazy-video-play" aria-hidden="true">▶</span><span class="lazy-video-label">Tap to load video</span></button>
                             </div>
                         </div>
                         <div class="video-news-item">
@@ -1117,7 +1261,7 @@ Your chorus goes here...</div>
                                 <span class="video-news-title">Ex-Police sa Brgy. Don Pedro</span>
                             </div>
                             <div class="tiktok-video-frame">
-                                <iframe src="https://www.tiktok.com/embed/v2/7598468359616810247" title="TikTok video player" loading="lazy" allow="encrypted-media;" allowfullscreen></iframe>
+                                <button class="lazy-video-placeholder" type="button" data-video-src="https://www.tiktok.com/embed/v2/7598468359616810247" data-video-title="TikTok video player" aria-label="Play TikTok video player"><span class="lazy-video-play" aria-hidden="true">▶</span><span class="lazy-video-label">Tap to load video</span></button>
                             </div>
                         </div>
                         <div class="video-news-item">
@@ -1126,7 +1270,7 @@ Your chorus goes here...</div>
                                 <span class="video-news-title">Nihilak sa Brgy. Dakit</span>
                             </div>
                             <div class="tiktok-video-frame">
-                                <iframe src="https://www.tiktok.com/embed/v2/7598474064491056391" title="TikTok video player" loading="lazy" allow="encrypted-media;" allowfullscreen></iframe>
+                                <button class="lazy-video-placeholder" type="button" data-video-src="https://www.tiktok.com/embed/v2/7598474064491056391" data-video-title="TikTok video player" aria-label="Play TikTok video player"><span class="lazy-video-play" aria-hidden="true">▶</span><span class="lazy-video-label">Tap to load video</span></button>
                             </div>
                         </div>
                         <div class="video-news-item">
@@ -1135,7 +1279,7 @@ Your chorus goes here...</div>
                                 <span class="video-news-title">Brgy. Libertad</span>
                             </div>
                             <div class="tiktok-video-frame">
-                                <iframe src="https://www.tiktok.com/embed/v2/7600428423206456584" title="TikTok video player" loading="lazy" allow="encrypted-media;" allowfullscreen></iframe>
+                                <button class="lazy-video-placeholder" type="button" data-video-src="https://www.tiktok.com/embed/v2/7600428423206456584" data-video-title="TikTok video player" aria-label="Play TikTok video player"><span class="lazy-video-play" aria-hidden="true">▶</span><span class="lazy-video-label">Tap to load video</span></button>
                             </div>
                         </div>
                         <div class="video-news-item">
@@ -1144,7 +1288,7 @@ Your chorus goes here...</div>
                                 <span class="video-news-title">Brgy. Sambag</span>
                             </div>
                             <div class="tiktok-video-frame">
-                                <iframe src="https://www.tiktok.com/embed/v2/7602241692380499218" title="TikTok video player" loading="lazy" allow="encrypted-media;" allowfullscreen></iframe>
+                                <button class="lazy-video-placeholder" type="button" data-video-src="https://www.tiktok.com/embed/v2/7602241692380499218" data-video-title="TikTok video player" aria-label="Play TikTok video player"><span class="lazy-video-play" aria-hidden="true">▶</span><span class="lazy-video-label">Tap to load video</span></button>
                             </div>
                         </div>
                         <div class="video-news-item">
@@ -1153,7 +1297,7 @@ Your chorus goes here...</div>
                                 <span class="video-news-title">Brgy. Taytayan</span>
                             </div>
                             <div class="tiktok-video-frame">
-                                <iframe src="https://www.tiktok.com/embed/v2/7604763763648072967" title="TikTok video player" loading="lazy" allow="encrypted-media;" allowfullscreen></iframe>
+                                <button class="lazy-video-placeholder" type="button" data-video-src="https://www.tiktok.com/embed/v2/7604763763648072967" data-video-title="TikTok video player" aria-label="Play TikTok video player"><span class="lazy-video-play" aria-hidden="true">▶</span><span class="lazy-video-label">Tap to load video</span></button>
                             </div>
                         </div>
                         <div class="video-news-item">
@@ -1162,7 +1306,7 @@ Your chorus goes here...</div>
                                 <span class="video-news-title">Father and Son Duo</span>
                             </div>
                             <div class="tiktok-video-frame">
-                                <iframe src="https://www.tiktok.com/embed/v2/7606583921681370375" title="TikTok video player" loading="lazy" allow="encrypted-media;" allowfullscreen></iframe>
+                                <button class="lazy-video-placeholder" type="button" data-video-src="https://www.tiktok.com/embed/v2/7606583921681370375" data-video-title="TikTok video player" aria-label="Play TikTok video player"><span class="lazy-video-play" aria-hidden="true">▶</span><span class="lazy-video-label">Tap to load video</span></button>
                             </div>
                         </div>
                         <div class="video-news-item">
@@ -1171,7 +1315,7 @@ Your chorus goes here...</div>
                                 <span class="video-news-title">Usa ka lalake og usa ka Minor</span>
                             </div>
                             <div class="tiktok-video-frame">
-                                <iframe src="https://www.tiktok.com/embed/v2/7614852857220582663" title="TikTok video player" loading="lazy" allow="encrypted-media;" allowfullscreen></iframe>
+                                <button class="lazy-video-placeholder" type="button" data-video-src="https://www.tiktok.com/embed/v2/7614852857220582663" data-video-title="TikTok video player" aria-label="Play TikTok video player"><span class="lazy-video-play" aria-hidden="true">▶</span><span class="lazy-video-label">Tap to load video</span></button>
                             </div>
                         </div>
                         <div class="video-news-item">
@@ -1180,7 +1324,7 @@ Your chorus goes here...</div>
                                 <span class="video-news-title">Brgy. Banban</span>
                             </div>
                             <div class="tiktok-video-frame">
-                                <iframe src="https://www.tiktok.com/embed/v2/7617297162535177479" title="TikTok video player" loading="lazy" allow="encrypted-media;" allowfullscreen></iframe>
+                                <button class="lazy-video-placeholder" type="button" data-video-src="https://www.tiktok.com/embed/v2/7617297162535177479" data-video-title="TikTok video player" aria-label="Play TikTok video player"><span class="lazy-video-play" aria-hidden="true">▶</span><span class="lazy-video-label">Tap to load video</span></button>
                             </div>
                         </div>
                         <div class="video-news-item">
@@ -1189,7 +1333,7 @@ Your chorus goes here...</div>
                                 <span class="video-news-title">Brgy. Taytayan Carl Jugan</span>
                             </div>
                             <div class="tiktok-video-frame">
-                                <iframe src="https://www.tiktok.com/embed/v2/7617826384383102216" title="TikTok video player" loading="lazy" allow="encrypted-media;" allowfullscreen></iframe>
+                                <button class="lazy-video-placeholder" type="button" data-video-src="https://www.tiktok.com/embed/v2/7617826384383102216" data-video-title="TikTok video player" aria-label="Play TikTok video player"><span class="lazy-video-play" aria-hidden="true">▶</span><span class="lazy-video-label">Tap to load video</span></button>
                             </div>
                         </div>
                         <div class="video-news-item">
@@ -1198,7 +1342,7 @@ Your chorus goes here...</div>
                                 <span class="video-news-title">Brgy. Lapaz (Alyas Art Brgy. Tanod)</span>
                             </div>
                             <div class="tiktok-video-frame">
-                                <iframe src="https://www.tiktok.com/embed/v2/7622950519375432968" title="TikTok video player" loading="lazy" allow="encrypted-media;" allowfullscreen></iframe>
+                                <button class="lazy-video-placeholder" type="button" data-video-src="https://www.tiktok.com/embed/v2/7622950519375432968" data-video-title="TikTok video player" aria-label="Play TikTok video player"><span class="lazy-video-play" aria-hidden="true">▶</span><span class="lazy-video-label">Tap to load video</span></button>
                             </div>
                         </div>
                         <div class="video-news-item">
@@ -1207,7 +1351,7 @@ Your chorus goes here...</div>
                                 <span class="video-news-title">Brgy. Lapaz (Alyas Art Brgy. Tanod 2)</span>
                             </div>
                             <div class="tiktok-video-frame">
-                                <iframe src="https://www.tiktok.com/embed/v2/7623693220840574216" title="TikTok video player" loading="lazy" allow="encrypted-media;" allowfullscreen></iframe>
+                                <button class="lazy-video-placeholder" type="button" data-video-src="https://www.tiktok.com/embed/v2/7623693220840574216" data-video-title="TikTok video player" aria-label="Play TikTok video player"><span class="lazy-video-play" aria-hidden="true">▶</span><span class="lazy-video-label">Tap to load video</span></button>
                             </div>
                         </div>
                         <div class="video-news-item">
@@ -1216,7 +1360,7 @@ Your chorus goes here...</div>
                                 <span class="video-news-title">MANAG-AGAW</span>
                             </div>
                             <div class="tiktok-video-frame">
-                                <iframe src="https://www.tiktok.com/embed/v2/7627427751720520967" title="TikTok video player" loading="lazy" allow="encrypted-media;" allowfullscreen></iframe>
+                                <button class="lazy-video-placeholder" type="button" data-video-src="https://www.tiktok.com/embed/v2/7627427751720520967" data-video-title="TikTok video player" aria-label="Play TikTok video player"><span class="lazy-video-play" aria-hidden="true">▶</span><span class="lazy-video-label">Tap to load video</span></button>
                             </div>
                         </div>
                         <div class="video-news-item">
@@ -1225,7 +1369,7 @@ Your chorus goes here...</div>
                                 <span class="video-news-title">Handler sa Manok sa Bogo</span>
                             </div>
                             <div class="tiktok-video-frame">
-                                <iframe src="https://www.tiktok.com/embed/v2/7627429960981941522" title="TikTok video player" loading="lazy" allow="encrypted-media;" allowfullscreen></iframe>
+                                <button class="lazy-video-placeholder" type="button" data-video-src="https://www.tiktok.com/embed/v2/7627429960981941522" data-video-title="TikTok video player" aria-label="Play TikTok video player"><span class="lazy-video-play" aria-hidden="true">▶</span><span class="lazy-video-label">Tap to load video</span></button>
                             </div>
                         </div>
                         <div class="video-news-item">
@@ -1234,7 +1378,7 @@ Your chorus goes here...</div>
                                 <span class="video-news-title">Brgy. Sambag</span>
                             </div>
                             <div class="tiktok-video-frame">
-                                <iframe src="https://www.tiktok.com/embed/v2/7633309389469895943" title="TikTok video player" loading="lazy" allow="encrypted-media;" allowfullscreen></iframe>
+                                <button class="lazy-video-placeholder" type="button" data-video-src="https://www.tiktok.com/embed/v2/7633309389469895943" data-video-title="TikTok video player" aria-label="Play TikTok video player"><span class="lazy-video-play" aria-hidden="true">▶</span><span class="lazy-video-label">Tap to load video</span></button>
                             </div>
                         </div>
                         <div class="video-news-item">
@@ -1250,7 +1394,7 @@ Your chorus goes here...</div>
                                 <span class="video-news-title">Brgy. Santo Niño</span>
                             </div>
                             <div class="tiktok-video-frame">
-                                <iframe src="https://www.tiktok.com/embed/v2/7638659969314835719" title="TikTok video player" loading="lazy" allow="encrypted-media;" allowfullscreen></iframe>
+                                <button class="lazy-video-placeholder" type="button" data-video-src="https://www.tiktok.com/embed/v2/7638659969314835719" data-video-title="TikTok video player" aria-label="Play TikTok video player"><span class="lazy-video-play" aria-hidden="true">▶</span><span class="lazy-video-label">Tap to load video</span></button>
                             </div>
                         </div>
                         <div class="video-news-item">
@@ -1259,7 +1403,7 @@ Your chorus goes here...</div>
                                 <span class="video-news-title">Brgy. Odlot</span>
                             </div>
                             <div class="tiktok-video-frame">
-                                <iframe src="https://www.tiktok.com/embed/v2/7640648547943107848" title="TikTok video player" loading="lazy" allow="encrypted-media;" allowfullscreen></iframe>
+                                <button class="lazy-video-placeholder" type="button" data-video-src="https://www.tiktok.com/embed/v2/7640648547943107848" data-video-title="TikTok video player" aria-label="Play TikTok video player"><span class="lazy-video-play" aria-hidden="true">▶</span><span class="lazy-video-label">Tap to load video</span></button>
                             </div>
                         </div>
                         <div class="video-news-item">
@@ -1268,7 +1412,7 @@ Your chorus goes here...</div>
                                 <span class="video-news-title">Brgy. Santo Rosaryo</span>
                             </div>
                             <div class="tiktok-video-frame">
-                                <iframe src="https://www.tiktok.com/embed/v2/7655986027869277447" title="TikTok video player" loading="lazy" allow="encrypted-media;" allowfullscreen></iframe>
+                                <button class="lazy-video-placeholder" type="button" data-video-src="https://www.tiktok.com/embed/v2/7655986027869277447" data-video-title="TikTok video player" aria-label="Play TikTok video player"><span class="lazy-video-play" aria-hidden="true">▶</span><span class="lazy-video-label">Tap to load video</span></button>
                             </div>
                         </div>
                         <div class="video-news-item">
@@ -1277,7 +1421,7 @@ Your chorus goes here...</div>
                                 <span class="video-news-title">Brgy. Odlot (Minor)</span>
                             </div>
                             <div class="tiktok-video-frame">
-                                <iframe src="https://www.tiktok.com/embed/v2/7659830414017711367" title="TikTok video player" loading="lazy" allow="encrypted-media;" allowfullscreen></iframe>
+                                <button class="lazy-video-placeholder" type="button" data-video-src="https://www.tiktok.com/embed/v2/7659830414017711367" data-video-title="TikTok video player" aria-label="Play TikTok video player"><span class="lazy-video-play" aria-hidden="true">▶</span><span class="lazy-video-label">Tap to load video</span></button>
                             </div>
                         </div>
                         <div class="video-news-item">
@@ -1286,7 +1430,7 @@ Your chorus goes here...</div>
                                 <span class="video-news-title">Brgy. Dakit Alyas Mart (Near Captain House)</span>
                             </div>
                             <div class="tiktok-video-frame">
-                                <iframe src="https://www.tiktok.com/embed/v2/7663320730691570951" title="TikTok video player" loading="lazy" allow="encrypted-media;" allowfullscreen></iframe>
+                                <button class="lazy-video-placeholder" type="button" data-video-src="https://www.tiktok.com/embed/v2/7663320730691570951" data-video-title="TikTok video player" aria-label="Play TikTok video player"><span class="lazy-video-play" aria-hidden="true">▶</span><span class="lazy-video-label">Tap to load video</span></button>
                             </div>
                         </div>
                         <div class="video-news-item">
@@ -1295,7 +1439,7 @@ Your chorus goes here...</div>
                                 <span class="video-news-title">Brgy. Odlot</span>
                             </div>
                             <div class="tiktok-video-frame">
-                                <iframe src="https://www.tiktok.com/embed/v2/7670728315409353992" title="TikTok video player" loading="lazy" allow="encrypted-media;" allowfullscreen></iframe>
+                                <button class="lazy-video-placeholder" type="button" data-video-src="https://www.tiktok.com/embed/v2/7670728315409353992" data-video-title="TikTok video player" aria-label="Play TikTok video player"><span class="lazy-video-play" aria-hidden="true">▶</span><span class="lazy-video-label">Tap to load video</span></button>
                             </div>
                         </div>
                         <div class="video-news-item">
@@ -1304,7 +1448,7 @@ Your chorus goes here...</div>
                                 <span class="video-news-title">Brgy. Libertad</span>
                             </div>
                             <div class="tiktok-video-frame">
-                                <iframe src="https://www.tiktok.com/embed/v2/7674522913571196168" title="TikTok video player" loading="lazy" allow="encrypted-media;" allowfullscreen></iframe>
+                                <button class="lazy-video-placeholder" type="button" data-video-src="https://www.tiktok.com/embed/v2/7674522913571196168" data-video-title="TikTok video player" aria-label="Play TikTok video player"><span class="lazy-video-play" aria-hidden="true">▶</span><span class="lazy-video-label">Tap to load video</span></button>
                             </div>
                         </div>
                         <div class="video-news-item">
@@ -1313,7 +1457,7 @@ Your chorus goes here...</div>
                                 <span class="video-news-title">Brgy. Dakit (Construction Worker)</span>
                             </div>
                             <div class="tiktok-video-frame">
-                                <iframe src="https://www.tiktok.com/embed/v2/7676389894570167559" title="TikTok video player" loading="lazy" allow="encrypted-media;" allowfullscreen></iframe>
+                                <button class="lazy-video-placeholder" type="button" data-video-src="https://www.tiktok.com/embed/v2/7676389894570167559" data-video-title="TikTok video player" aria-label="Play TikTok video player"><span class="lazy-video-play" aria-hidden="true">▶</span><span class="lazy-video-label">Tap to load video</span></button>
                             </div>
                         </div>
                         <div class="video-news-item">
@@ -1322,7 +1466,7 @@ Your chorus goes here...</div>
                                 <span class="video-news-title">Brgy. Nailon</span>
                             </div>
                             <div class="tiktok-video-frame">
-                                <iframe src="https://www.tiktok.com/embed/v2/7679420757155269896" title="TikTok video player" loading="lazy" allow="encrypted-media;" allowfullscreen></iframe>
+                                <button class="lazy-video-placeholder" type="button" data-video-src="https://www.tiktok.com/embed/v2/7679420757155269896" data-video-title="TikTok video player" aria-label="Play TikTok video player"><span class="lazy-video-play" aria-hidden="true">▶</span><span class="lazy-video-label">Tap to load video</span></button>
                             </div>
                         </div>
                         <div class="video-news-item">
@@ -1331,7 +1475,7 @@ Your chorus goes here...</div>
                                 <span class="video-news-title">Brgy. Bungtod</span>
                             </div>
                             <div class="tiktok-video-frame">
-                                <iframe src="https://www.tiktok.com/embed/v2/7681506934511406344" title="TikTok video player" loading="lazy" allow="encrypted-media;" allowfullscreen></iframe>
+                                <button class="lazy-video-placeholder" type="button" data-video-src="https://www.tiktok.com/embed/v2/7681506934511406344" data-video-title="TikTok video player" aria-label="Play TikTok video player"><span class="lazy-video-play" aria-hidden="true">▶</span><span class="lazy-video-label">Tap to load video</span></button>
                             </div>
                         </div>
                         <div class="video-news-item">
@@ -1340,7 +1484,7 @@ Your chorus goes here...</div>
                                 <span class="video-news-title">Brgy. Gairan</span>
                             </div>
                             <div class="tiktok-video-frame">
-                                <iframe src="https://www.tiktok.com/embed/v2/7690733283256110344" title="TikTok video player" loading="lazy" allow="encrypted-media;" allowfullscreen></iframe>
+                                <button class="lazy-video-placeholder" type="button" data-video-src="https://www.tiktok.com/embed/v2/7690733283256110344" data-video-title="TikTok video player" aria-label="Play TikTok video player"><span class="lazy-video-play" aria-hidden="true">▶</span><span class="lazy-video-label">Tap to load video</span></button>
                             </div>
                         </div>
                         <div class="video-news-item">
@@ -1349,7 +1493,7 @@ Your chorus goes here...</div>
                                 <span class="video-news-title">MAGLIVE IN</span>
                             </div>
                             <div class="tiktok-video-frame">
-                                <iframe src="https://www.tiktok.com/embed/v2/7692238510765477127" title="TikTok video player" loading="lazy" allow="encrypted-media;" allowfullscreen></iframe>
+                                <button class="lazy-video-placeholder" type="button" data-video-src="https://www.tiktok.com/embed/v2/7692238510765477127" data-video-title="TikTok video player" aria-label="Play TikTok video player"><span class="lazy-video-play" aria-hidden="true">▶</span><span class="lazy-video-label">Tap to load video</span></button>
                             </div>
                         </div>
                         <div class="video-news-item">
@@ -1358,7 +1502,7 @@ Your chorus goes here...</div>
                                 <span class="video-news-title">FORMER CBBPAT of Bogo City, Cebu</span>
                             </div>
                             <div class="tiktok-video-frame">
-                                <iframe src="https://www.tiktok.com/embed/v2/7698553462694382900" title="TikTok video player" loading="lazy" allow="encrypted-media;" allowfullscreen></iframe>
+                                <button class="lazy-video-placeholder" type="button" data-video-src="https://www.tiktok.com/embed/v2/7698553462694382900" data-video-title="TikTok video player" aria-label="Play TikTok video player"><span class="lazy-video-play" aria-hidden="true">▶</span><span class="lazy-video-label">Tap to load video</span></button>
                             </div>
                         </div>
                         <div class="video-news-item">
@@ -1367,7 +1511,7 @@ Your chorus goes here...</div>
                                 <span class="video-news-title">Brgy. Sambag</span>
                             </div>
                             <div class="tiktok-video-frame">
-                                <iframe src="https://www.tiktok.com/embed/v2/7703201009299885330" title="TikTok video player" loading="lazy" allow="encrypted-media;" allowfullscreen></iframe>
+                                <button class="lazy-video-placeholder" type="button" data-video-src="https://www.tiktok.com/embed/v2/7703201009299885330" data-video-title="TikTok video player" aria-label="Play TikTok video player"><span class="lazy-video-play" aria-hidden="true">▶</span><span class="lazy-video-label">Tap to load video</span></button>
                             </div>
                         </div>
                         <div class="video-news-item">
@@ -1376,7 +1520,7 @@ Your chorus goes here...</div>
                                 <span class="video-news-title">Brgy. Dakit</span>
                             </div>
                             <div class="tiktok-video-frame">
-                                <iframe src="https://www.tiktok.com/embed/v2/7709328651417865490" title="TikTok video player" loading="lazy" allow="encrypted-media;" allowfullscreen></iframe>
+                                <button class="lazy-video-placeholder" type="button" data-video-src="https://www.tiktok.com/embed/v2/7709328651417865490" data-video-title="TikTok video player" aria-label="Play TikTok video player"><span class="lazy-video-play" aria-hidden="true">▶</span><span class="lazy-video-label">Tap to load video</span></button>
                             </div>
                         </div>
                         <div class="video-news-item">
@@ -1385,7 +1529,7 @@ Your chorus goes here...</div>
                                 <span class="video-news-title">Brgy. Dakit</span>
                             </div>
                             <div class="tiktok-video-frame">
-                                <iframe src="https://www.tiktok.com/embed/v2/7713568385086360840" title="TikTok video player" loading="lazy" allow="encrypted-media;" allowfullscreen></iframe>
+                                <button class="lazy-video-placeholder" type="button" data-video-src="https://www.tiktok.com/embed/v2/7713568385086360840" data-video-title="TikTok video player" aria-label="Play TikTok video player"><span class="lazy-video-play" aria-hidden="true">▶</span><span class="lazy-video-label">Tap to load video</span></button>
                             </div>
                         </div>
                     </div>
@@ -1535,7 +1679,7 @@ Your chorus goes here...</div>
                         <h3>“Ayaw Usiki” — music video</h3>
                         <p>The video below is the YouTube upload previously referenced in reports about Salera’s music video recorded inside Cebu City Jail.</p>
                         <div style="position:relative; width:100%; max-width:800px; margin:1rem auto; aspect-ratio:16/9;">
-                            <iframe src="https://www.youtube-nocookie.com/embed/CTynkvGONeo" title="Range999 - Ayaw Usiki music video" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen style="position:absolute; inset:0; width:100%; height:100%; border:0; border-radius:12px;"></iframe>
+                            <button class="lazy-video-placeholder lazy-video-youtube" type="button" data-video-src="https://www.youtube-nocookie.com/embed/CTynkvGONeo" data-video-title="Range999 - Ayaw Usiki music video" aria-label="Play Range999 - Ayaw Usiki music video"><span class="lazy-video-play" aria-hidden="true">▶</span><span class="lazy-video-label">Tap to play music video</span></button>
                         </div>
 
                         <h3>March 17, 2024 — Shooting outside a Lahug bar and arrest</h3>
@@ -1566,17 +1710,49 @@ Your chorus goes here...</div>
                         <p>Family website: <a href="https://www.justiceformikerichey.com/" target="_blank" rel="noopener noreferrer">Justice for Mike Richey — official family website</a>.</p>
 
                         <h3>Related reports in chronological order</h3>
-                        <ol>
-                            <li><a href="https://cebu.bomboradyo.com/usa-ka-rapper-singer-cebu-based-nga-giilang-si-range-999-sikop-human-namusil-ug-usa-ka-langyaw/" target="_blank" rel="noopener">Bombo Radyo Cebu — Range 999 arrested after shooting, March 17, 2024</a></li>
-                            <li><a href="https://mb.com.ph/2024/3/18/cebuano-rapper-shoots-american-in-bar-fracas" target="_blank" rel="noopener">Manila Bulletin — Cebuano rapper shoots American in bar fracas, March 18, 2024</a></li>
-                            <li><a href="https://www.philstar.com/banat/balita/2024/03/19/2341658/range-999-mag-atubang-og-duha-ka-kaso" target="_blank" rel="noopener">Philstar/Banat — Range 999 faces two cases, March 19, 2024</a></li>
-                            <li><a href="https://www.sunstar.com.ph/cebu/foreigner-shot-by-range-999-dies" target="_blank" rel="noopener">SunStar — Foreigner shot by Range 999 dies, March 19, 2024</a></li>
-                            <li><a href="https://www.sunstar.com.ph/amp/story/cebu/case-vs-range-999-changed-to-murder-after-american-national-dies" target="_blank" rel="noopener">SunStar — Case changed to murder, March 20, 2024</a></li>
-                            <li><a href="https://www.gmanetwork.com/regionaltv/news/101294/cebu-rapper-who-shot-american-to-move-to-city-jail/story/" target="_blank" rel="noopener">GMA Regional TV — Transfer to Cebu City Jail, April 8, 2024</a></li>
-                            <li><a href="https://www.brigadanews.ph/cebu-city-jail-iimbestigahan-ang-nag-viral-na-leaked-music-video-ng-sikat-na-rapper-sa-cebu/" target="_blank" rel="noopener">Brigada News — Jail investigates leaked “Ayaw Usiki” video, May 28, 2024</a></li>
-                            <li><a href="https://www.facebook.com/share/p/1EaAaHp4kh/" target="_blank" rel="noopener noreferrer">Richey family's Facebook post — “JUSTICE HAS BEEN SERVE” (date to be confirmed on Facebook)</a></li>
-                            <li><a href="https://www.justiceformikerichey.com/" target="_blank" rel="noopener noreferrer">Justice for Mike Richey — family website and statement</a></li>
-                        </ol>
+                        <p>Open any report below to read the original coverage. Archival photos are credited to the news organizations that published them; they are illustrative news photos, not a statement about the current status of the case.</p>
+                        <div class="range999-report-grid" aria-label="Related news reports with archival photos">
+                            <a class="range999-report-card" href="https://cebu.bomboradyo.com/usa-ka-rapper-singer-cebu-based-nga-giilang-si-range-999-sikop-human-namusil-ug-usa-ka-langyaw/" target="_blank" rel="noopener noreferrer">
+                                <img src="https://mb.com.ph/uploads/imported_images/mb-mkt-neo-prod-1-uploads-2/media/RAPPER_b68cc7c874/RAPPER_b68cc7c874.jpg" alt="Archival Manila Bulletin mugshot photo of rapper Range 999" loading="lazy" decoding="async">
+                                <span class="range999-report-card-body"><strong>Bombo Radyo Cebu — Range 999 arrested after shooting</strong><span class="report-date">March 17, 2024</span></span>
+                                <span class="photo-credit">Photo credit: Manila Bulletin</span>
+                            </a>
+                            <a class="range999-report-card" href="https://mb.com.ph/2024/3/18/cebuano-rapper-shoots-american-in-bar-fracas" target="_blank" rel="noopener noreferrer">
+                                <img src="https://mb.com.ph/uploads/imported_images/mb-mkt-neo-prod-1-uploads-2/media/RAPPER_b68cc7c874/RAPPER_b68cc7c874.jpg" alt="Archival Manila Bulletin mugshot photo of rapper Range 999" loading="lazy" decoding="async">
+                                <span class="range999-report-card-body"><strong>Manila Bulletin — Cebuano rapper shoots American in bar fracas</strong><span class="report-date">March 18, 2024</span></span>
+                                <span class="photo-credit">Photo credit: Manila Bulletin</span>
+                            </a>
+                            <a class="range999-report-card" href="https://www.philstar.com/banat/balita/2024/03/19/2341658/range-999-mag-atubang-og-duha-ka-kaso" target="_blank" rel="noopener noreferrer">
+                                <img src="https://media.assettype.com/sunstar/2024-04/1d629a37-69fa-457c-827a-82554536f988/b2.jpg?auto=format%2Ccompress&enlarge=true&fit=max&h=675&w=1200" alt="Archival SunStar photo of Range 999 during his transfer from police custody" loading="lazy" decoding="async">
+                                <span class="range999-report-card-body"><strong>Philstar/Banat — Range 999 faces two cases</strong><span class="report-date">March 19, 2024</span></span>
+                                <span class="photo-credit">Photo credit: SunStar / Arnold Y. Bustamante</span>
+                            </a>
+                            <a class="range999-report-card" href="https://www.sunstar.com.ph/cebu/foreigner-shot-by-range-999-dies" target="_blank" rel="noopener noreferrer">
+                                <img src="https://media.assettype.com/sunstar/2024-04/1d629a37-69fa-457c-827a-82554536f988/b2.jpg?auto=format%2Ccompress&enlarge=true&fit=max&h=675&w=1200" alt="Archival SunStar photo of Range 999 during his transfer from police custody" loading="lazy" decoding="async">
+                                <span class="range999-report-card-body"><strong>SunStar — Foreigner shot by Range 999 dies</strong><span class="report-date">March 19, 2024</span></span>
+                                <span class="photo-credit">Photo credit: SunStar / Arnold Y. Bustamante</span>
+                            </a>
+                            <a class="range999-report-card" href="https://www.sunstar.com.ph/amp/story/cebu/case-vs-range-999-changed-to-murder-after-american-national-dies" target="_blank" rel="noopener noreferrer">
+                                <img src="https://media.assettype.com/sunstar/2024-04/1d629a37-69fa-457c-827a-82554536f988/b2.jpg?auto=format%2Ccompress&enlarge=true&fit=max&h=675&w=1200" alt="Archival SunStar photo of Range 999 during his transfer from police custody" loading="lazy" decoding="async">
+                                <span class="range999-report-card-body"><strong>SunStar — Case changed to murder</strong><span class="report-date">March 20, 2024</span></span>
+                                <span class="photo-credit">Photo credit: SunStar / Arnold Y. Bustamante</span>
+                            </a>
+                            <a class="range999-report-card" href="https://www.gmanetwork.com/regionaltv/news/101294/cebu-rapper-who-shot-american-to-move-to-city-jail/story/" target="_blank" rel="noopener noreferrer">
+                                <img src="https://images.gmanews.tv/regionaltv2023/content_images/video/9_2024_04_05_19_58_09.jpg" alt="GMA Regional TV archival image of Range 999 at the Mabolo police detention facility" loading="lazy" decoding="async">
+                                <span class="range999-report-card-body"><strong>GMA Regional TV — Transfer to Cebu City Jail</strong><span class="report-date">April 8, 2024</span></span>
+                                <span class="photo-credit">Photo credit: GMA Regional TV</span>
+                            </a>
+                            <a class="range999-report-card" href="https://www.brigadanews.ph/cebu-city-jail-iimbestigahan-ang-nag-viral-na-leaked-music-video-ng-sikat-na-rapper-sa-cebu/" target="_blank" rel="noopener noreferrer">
+                                <img src="https://images.gmanews.tv/regionaltv2023/content_images/video/9_2024_04_05_19_58_09.jpg" alt="GMA Regional TV archival image of Range 999 at the Mabolo police detention facility" loading="lazy" decoding="async">
+                                <span class="range999-report-card-body"><strong>Brigada News — Jail investigates leaked “Ayaw Usiki” video</strong><span class="report-date">May 28, 2024</span></span>
+                                <span class="photo-credit">Photo credit: GMA Regional TV</span>
+                            </a>
+                        </div>
+                        <div class="range999-family-links">
+                            <h4>Family statement and memorial resources</h4>
+                            <p><a href="https://www.facebook.com/share/p/1EaAaHp4kh/" target="_blank" rel="noopener noreferrer">Richey family's Facebook post — “JUSTICE HAS BEEN SERVE” (date to be confirmed on Facebook)</a></p>
+                            <p><a href="https://www.justiceformikerichey.com/" target="_blank" rel="noopener noreferrer">Justice for Mike Richey — family website and statement</a></p>
+                        </div>
                         <p><strong>Publication note:</strong> This timeline reflects the reports linked above. It does not establish guilt beyond what a court has determined, and it does not claim that a final judgment has been issued. Update this page if a verifiable court decision or the original family Facebook post becomes available.</p>
                     </div>
                 </article>
@@ -1724,6 +1900,34 @@ Your chorus goes here...</div>
         }
     });
 })();
+
+    // Create external video players only after the visitor explicitly clicks Play.
+    // This avoids dozens of TikTok/YouTube embeds initializing together in browsers
+    // that do not reliably honor loading="lazy" (including some in-app browsers).
+    document.addEventListener("click", (event) => {
+        const placeholder = event.target.closest(".lazy-video-placeholder");
+        if (!placeholder || placeholder.disabled) return;
+
+        const src = placeholder.dataset.videoSrc;
+        if (!src) return;
+
+        const iframe = document.createElement("iframe");
+        iframe.src = src;
+        iframe.title = placeholder.dataset.videoTitle || "Embedded video";
+        iframe.loading = "eager";
+        iframe.allow = src.includes("youtube-nocookie.com")
+            ? "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            : "encrypted-media;";
+        iframe.allowFullscreen = true;
+        iframe.referrerPolicy = "strict-origin-when-cross-origin";
+        iframe.style.width = "100%";
+        iframe.style.height = "100%";
+        iframe.style.border = "0";
+        iframe.style.display = "block";
+
+        placeholder.replaceWith(iframe);
+    });
+
 </script>
 
 </body>
