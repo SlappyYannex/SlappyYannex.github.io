@@ -203,6 +203,7 @@
         #cat-all:checked ~ .category-bar .lbl-all,
         #cat-bogo:checked ~ .category-bar .lbl-bogo,
         #cat-baybay:checked ~ .category-bar .lbl-baybay,
+        #cat-videos:checked ~ .category-bar .lbl-videos,
         #cat-stories:checked ~ .category-bar .lbl-stories {
             background: var(--accent);
             color: #ffffff;
@@ -212,6 +213,7 @@
         /* Category Filtering Logic */
         #cat-bogo:checked ~ .blog-list .blog-post:not([data-cat="bogo"]),
         #cat-baybay:checked ~ .blog-list .blog-post:not([data-cat="baybay"]),
+        #cat-videos:checked ~ .blog-list .blog-post:not([data-cat="videos"]),
         #cat-stories:checked ~ .blog-list .blog-post:not([data-cat="stories"]) {
             display: none;
         }
@@ -221,7 +223,7 @@
             display: flex;
             flex-direction: column;
             gap: 20px;
-            max-width: 740px;
+            max-width: 820px;
             margin: 0 auto;
         }
         .blog-post {
@@ -266,6 +268,66 @@
         .article-link-btn:hover {
             background: var(--accent);
             color: #ffffff;
+        }
+
+        /* Bogo City Video News Grid */
+        .video-news-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+            gap: 18px;
+            margin-top: 18px;
+        }
+        .video-news-item {
+            background: #0c0e14;
+            border: 1px solid var(--card-border);
+            border-radius: 14px;
+            padding: 14px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        .video-news-header {
+            display: flex;
+            align-items: flex-start;
+            gap: 8px;
+        }
+        .video-num {
+            background: rgba(139, 92, 246, 0.2);
+            color: #ddd6fe;
+            border: 1px solid rgba(139, 92, 246, 0.35);
+            font-size: 0.75rem;
+            font-weight: 700;
+            padding: 2px 7px;
+            border-radius: 6px;
+            flex-shrink: 0;
+        }
+        .video-news-title {
+            font-size: 0.95rem;
+            font-weight: 700;
+            color: #ffffff;
+            line-height: 1.35;
+        }
+        .tiktok-video-frame {
+            position: relative;
+            width: 100%;
+            height: 480px;
+            border-radius: 10px;
+            overflow: hidden;
+            background: #000;
+        }
+        .tiktok-video-frame iframe {
+            width: 100%;
+            height: 100%;
+            border: 0;
+            display: block;
+        }
+        .video-missing-note {
+            padding: 20px 14px;
+            border-radius: 10px;
+            border: 1px dashed rgba(139, 92, 246, 0.4);
+            color: var(--text-muted);
+            font-size: 0.82rem;
+            text-align: center;
         }
 
         /* Compilation Records Styling */
@@ -404,17 +466,378 @@ Your chorus goes here...</div>
             <input type="radio" name="blog-cat" id="cat-all" checked>
             <input type="radio" name="blog-cat" id="cat-bogo">
             <input type="radio" name="blog-cat" id="cat-baybay">
+            <input type="radio" name="blog-cat" id="cat-videos">
             <input type="radio" name="blog-cat" id="cat-stories">
 
             <div class="category-bar">
                 <label for="cat-all" class="cat-label lbl-all">All Posts</label>
                 <label for="cat-bogo" class="cat-label lbl-bogo">Bogo City, Cebu</label>
                 <label for="cat-baybay" class="cat-label lbl-baybay">Baybay City, Leyte</label>
+                <label for="cat-videos" class="cat-label lbl-videos">Video News</label>
                 <label for="cat-stories" class="cat-label lbl-stories">Song Stories</label>
             </div>
 
             <div class="blog-list">
 
+                <!-- BOGO CITY VIDEO NEWS COMPILATION -->
+                <article class="blog-post" data-cat="videos">
+                    <div class="blog-date">Video News • Bogo City, Cebu</div>
+                    <h2 class="blog-title">BOGO CITY VIDEO NEWS COMPILATION</h2>
+                    <div class="blog-content">Embedded TikTok video news reports covering local incidents and operations in Bogo City, Cebu.</div>
+                    <div class="video-news-grid">
+                        <div class="video-news-item">
+                            <div class="video-news-header">
+                                <span class="video-num">1.</span>
+                                <span class="video-news-title">Bogo City Video News Report #1</span>
+                            </div>
+                            <div class="tiktok-video-frame">
+                                <iframe src="https://www.tiktok.com/embed/v2/7513163579349110037" loading="lazy" allow="encrypted-media;" allowfullscreen></iframe>
+                            </div>
+                        </div>
+                        <div class="video-news-item">
+                            <div class="video-news-header">
+                                <span class="video-num">2.</span>
+                                <span class="video-news-title">Bogo City Video News Report #2</span>
+                            </div>
+                            <div class="tiktok-video-frame">
+                                <iframe src="https://www.tiktok.com/embed/v2/7522450600567508225" loading="lazy" allow="encrypted-media;" allowfullscreen></iframe>
+                            </div>
+                        </div>
+                        <div class="video-news-item">
+                            <div class="video-news-header">
+                                <span class="video-num">3.</span>
+                                <span class="video-news-title">Bogo City Video News Report #3</span>
+                            </div>
+                            <div class="tiktok-video-frame">
+                                <iframe src="https://www.tiktok.com/embed/v2/7542363687420546311" loading="lazy" allow="encrypted-media;" allowfullscreen></iframe>
+                            </div>
+                        </div>
+                        <div class="video-news-item">
+                            <div class="video-news-header">
+                                <span class="video-num">4.</span>
+                                <span class="video-news-title">Bogo City Video News Report #4</span>
+                            </div>
+                            <div class="tiktok-video-frame">
+                                <iframe src="https://www.tiktok.com/embed/v2/7550719235157249288" loading="lazy" allow="encrypted-media;" allowfullscreen></iframe>
+                            </div>
+                        </div>
+                        <div class="video-news-item">
+                            <div class="video-news-header">
+                                <span class="video-num">5.</span>
+                                <span class="video-news-title">Brgy. Cayang</span>
+                            </div>
+                            <div class="tiktok-video-frame">
+                                <iframe src="https://www.tiktok.com/embed/v2/7550721231268433160" loading="lazy" allow="encrypted-media;" allowfullscreen></iframe>
+                            </div>
+                        </div>
+                        <div class="video-news-item">
+                            <div class="video-news-header">
+                                <span class="video-num">6.</span>
+                                <span class="video-news-title">Brgy. Anunang Sur</span>
+                            </div>
+                            <div class="tiktok-video-frame">
+                                <iframe src="https://www.tiktok.com/embed/v2/7588584631247572231" loading="lazy" allow="encrypted-media;" allowfullscreen></iframe>
+                            </div>
+                        </div>
+                        <div class="video-news-item">
+                            <div class="video-news-header">
+                                <span class="video-num">7.</span>
+                                <span class="video-news-title">Anak sa Brgy. Kapitan</span>
+                            </div>
+                            <div class="tiktok-video-frame">
+                                <iframe src="https://www.tiktok.com/embed/v2/7597850743537913095" loading="lazy" allow="encrypted-media;" allowfullscreen></iframe>
+                            </div>
+                        </div>
+                        <div class="video-news-item">
+                            <div class="video-news-header">
+                                <span class="video-num">8.</span>
+                                <span class="video-news-title">Brgy. Dakit Buybust Operation</span>
+                            </div>
+                            <div class="tiktok-video-frame">
+                                <iframe src="https://www.tiktok.com/embed/v2/7598213817985780999" loading="lazy" allow="encrypted-media;" allowfullscreen></iframe>
+                            </div>
+                        </div>
+                        <div class="video-news-item">
+                            <div class="video-news-header">
+                                <span class="video-num">9.</span>
+                                <span class="video-news-title">Ex-Police sa Brgy. Don Pedro</span>
+                            </div>
+                            <div class="tiktok-video-frame">
+                                <iframe src="https://www.tiktok.com/embed/v2/7598468359616810247" loading="lazy" allow="encrypted-media;" allowfullscreen></iframe>
+                            </div>
+                        </div>
+                        <div class="video-news-item">
+                            <div class="video-news-header">
+                                <span class="video-num">10.</span>
+                                <span class="video-news-title">Nihilak sa Brgy. Dakit</span>
+                            </div>
+                            <div class="tiktok-video-frame">
+                                <iframe src="https://www.tiktok.com/embed/v2/7598474064491056391" loading="lazy" allow="encrypted-media;" allowfullscreen></iframe>
+                            </div>
+                        </div>
+                        <div class="video-news-item">
+                            <div class="video-news-header">
+                                <span class="video-num">11.</span>
+                                <span class="video-news-title">Brgy. Libertad</span>
+                            </div>
+                            <div class="tiktok-video-frame">
+                                <iframe src="https://www.tiktok.com/embed/v2/7600428423206456584" loading="lazy" allow="encrypted-media;" allowfullscreen></iframe>
+                            </div>
+                        </div>
+                        <div class="video-news-item">
+                            <div class="video-news-header">
+                                <span class="video-num">12.</span>
+                                <span class="video-news-title">Brgy. Sambag</span>
+                            </div>
+                            <div class="tiktok-video-frame">
+                                <iframe src="https://www.tiktok.com/embed/v2/7602241692380499218" loading="lazy" allow="encrypted-media;" allowfullscreen></iframe>
+                            </div>
+                        </div>
+                        <div class="video-news-item">
+                            <div class="video-news-header">
+                                <span class="video-num">13.</span>
+                                <span class="video-news-title">Brgy. Taytayan</span>
+                            </div>
+                            <div class="tiktok-video-frame">
+                                <iframe src="https://www.tiktok.com/embed/v2/7604763763648072967" loading="lazy" allow="encrypted-media;" allowfullscreen></iframe>
+                            </div>
+                        </div>
+                        <div class="video-news-item">
+                            <div class="video-news-header">
+                                <span class="video-num">14.</span>
+                                <span class="video-news-title">Father and Son Duo</span>
+                            </div>
+                            <div class="tiktok-video-frame">
+                                <iframe src="https://www.tiktok.com/embed/v2/7606583921681370375" loading="lazy" allow="encrypted-media;" allowfullscreen></iframe>
+                            </div>
+                        </div>
+                        <div class="video-news-item">
+                            <div class="video-news-header">
+                                <span class="video-num">15.</span>
+                                <span class="video-news-title">Usa ka lalake og usa ka Minor</span>
+                            </div>
+                            <div class="tiktok-video-frame">
+                                <iframe src="https://www.tiktok.com/embed/v2/7614852857220582663" loading="lazy" allow="encrypted-media;" allowfullscreen></iframe>
+                            </div>
+                        </div>
+                        <div class="video-news-item">
+                            <div class="video-news-header">
+                                <span class="video-num">16.</span>
+                                <span class="video-news-title">Brgy. Banban</span>
+                            </div>
+                            <div class="tiktok-video-frame">
+                                <iframe src="https://www.tiktok.com/embed/v2/7617297162535177479" loading="lazy" allow="encrypted-media;" allowfullscreen></iframe>
+                            </div>
+                        </div>
+                        <div class="video-news-item">
+                            <div class="video-news-header">
+                                <span class="video-num">17.</span>
+                                <span class="video-news-title">Brgy. Taytayan Carl Jugan</span>
+                            </div>
+                            <div class="tiktok-video-frame">
+                                <iframe src="https://www.tiktok.com/embed/v2/7617826384383102216" loading="lazy" allow="encrypted-media;" allowfullscreen></iframe>
+                            </div>
+                        </div>
+                        <div class="video-news-item">
+                            <div class="video-news-header">
+                                <span class="video-num">18.</span>
+                                <span class="video-news-title">Brgy. Lapaz (Alyas Art Brgy. Tanod)</span>
+                            </div>
+                            <div class="tiktok-video-frame">
+                                <iframe src="https://www.tiktok.com/embed/v2/7622950519375432968" loading="lazy" allow="encrypted-media;" allowfullscreen></iframe>
+                            </div>
+                        </div>
+                        <div class="video-news-item">
+                            <div class="video-news-header">
+                                <span class="video-num">19.</span>
+                                <span class="video-news-title">Brgy. Lapaz (Alyas Art Brgy. Tanod 2)</span>
+                            </div>
+                            <div class="tiktok-video-frame">
+                                <iframe src="https://www.tiktok.com/embed/v2/7623693220840574216" loading="lazy" allow="encrypted-media;" allowfullscreen></iframe>
+                            </div>
+                        </div>
+                        <div class="video-news-item">
+                            <div class="video-news-header">
+                                <span class="video-num">20.</span>
+                                <span class="video-news-title">MANAG-AGAW</span>
+                            </div>
+                            <div class="tiktok-video-frame">
+                                <iframe src="https://www.tiktok.com/embed/v2/7627427751720520967" loading="lazy" allow="encrypted-media;" allowfullscreen></iframe>
+                            </div>
+                        </div>
+                        <div class="video-news-item">
+                            <div class="video-news-header">
+                                <span class="video-num">21.</span>
+                                <span class="video-news-title">Handler sa Manok sa Bogo</span>
+                            </div>
+                            <div class="tiktok-video-frame">
+                                <iframe src="https://www.tiktok.com/embed/v2/7627429960981941522" loading="lazy" allow="encrypted-media;" allowfullscreen></iframe>
+                            </div>
+                        </div>
+                        <div class="video-news-item">
+                            <div class="video-news-header">
+                                <span class="video-num">22.</span>
+                                <span class="video-news-title">Brgy. Sambag</span>
+                            </div>
+                            <div class="tiktok-video-frame">
+                                <iframe src="https://www.tiktok.com/embed/v2/7633309389469895943" loading="lazy" allow="encrypted-media;" allowfullscreen></iframe>
+                            </div>
+                        </div>
+                        <div class="video-news-item">
+                            <div class="video-news-header">
+                                <span class="video-num">23.</span>
+                                <span class="video-news-title">BOGO PUBLIC MARKET, PATIKAN NGA LABORER</span>
+                            </div>
+                            <div class="video-missing-note">Video ID pending — paste the TikTok ID here anytime to activate player.</div>
+                        </div>
+                        <div class="video-news-item">
+                            <div class="video-news-header">
+                                <span class="video-num">24.</span>
+                                <span class="video-news-title">Brgy. Santo Niño</span>
+                            </div>
+                            <div class="tiktok-video-frame">
+                                <iframe src="https://www.tiktok.com/embed/v2/7638659969314835719" loading="lazy" allow="encrypted-media;" allowfullscreen></iframe>
+                            </div>
+                        </div>
+                        <div class="video-news-item">
+                            <div class="video-news-header">
+                                <span class="video-num">25.</span>
+                                <span class="video-news-title">Brgy. Odlot</span>
+                            </div>
+                            <div class="tiktok-video-frame">
+                                <iframe src="https://www.tiktok.com/embed/v2/7640648547943107848" loading="lazy" allow="encrypted-media;" allowfullscreen></iframe>
+                            </div>
+                        </div>
+                        <div class="video-news-item">
+                            <div class="video-news-header">
+                                <span class="video-num">26.</span>
+                                <span class="video-news-title">Brgy. Santo Rosaryo</span>
+                            </div>
+                            <div class="tiktok-video-frame">
+                                <iframe src="https://www.tiktok.com/embed/v2/7655986027869277447" loading="lazy" allow="encrypted-media;" allowfullscreen></iframe>
+                            </div>
+                        </div>
+                        <div class="video-news-item">
+                            <div class="video-news-header">
+                                <span class="video-num">27.</span>
+                                <span class="video-news-title">Brgy. Odlot (Minor)</span>
+                            </div>
+                            <div class="tiktok-video-frame">
+                                <iframe src="https://www.tiktok.com/embed/v2/7659830414017711367" loading="lazy" allow="encrypted-media;" allowfullscreen></iframe>
+                            </div>
+                        </div>
+                        <div class="video-news-item">
+                            <div class="video-news-header">
+                                <span class="video-num">28.</span>
+                                <span class="video-news-title">Brgy. Dakit Alyas Mart (Near Captain House)</span>
+                            </div>
+                            <div class="tiktok-video-frame">
+                                <iframe src="https://www.tiktok.com/embed/v2/7663320730691570951" loading="lazy" allow="encrypted-media;" allowfullscreen></iframe>
+                            </div>
+                        </div>
+                        <div class="video-news-item">
+                            <div class="video-news-header">
+                                <span class="video-num">29.</span>
+                                <span class="video-news-title">Brgy. Odlot</span>
+                            </div>
+                            <div class="tiktok-video-frame">
+                                <iframe src="https://www.tiktok.com/embed/v2/7670728315409353992" loading="lazy" allow="encrypted-media;" allowfullscreen></iframe>
+                            </div>
+                        </div>
+                        <div class="video-news-item">
+                            <div class="video-news-header">
+                                <span class="video-num">30.</span>
+                                <span class="video-news-title">Brgy. Libertad</span>
+                            </div>
+                            <div class="tiktok-video-frame">
+                                <iframe src="https://www.tiktok.com/embed/v2/7674522913571196168" loading="lazy" allow="encrypted-media;" allowfullscreen></iframe>
+                            </div>
+                        </div>
+                        <div class="video-news-item">
+                            <div class="video-news-header">
+                                <span class="video-num">31.</span>
+                                <span class="video-news-title">Brgy. Dakit (Construction Worker)</span>
+                            </div>
+                            <div class="tiktok-video-frame">
+                                <iframe src="https://www.tiktok.com/embed/v2/7676389894570167559" loading="lazy" allow="encrypted-media;" allowfullscreen></iframe>
+                            </div>
+                        </div>
+                        <div class="video-news-item">
+                            <div class="video-news-header">
+                                <span class="video-num">32.</span>
+                                <span class="video-news-title">Brgy. Nailon</span>
+                            </div>
+                            <div class="tiktok-video-frame">
+                                <iframe src="https://www.tiktok.com/embed/v2/7679420757155269896" loading="lazy" allow="encrypted-media;" allowfullscreen></iframe>
+                            </div>
+                        </div>
+                        <div class="video-news-item">
+                            <div class="video-news-header">
+                                <span class="video-num">33.</span>
+                                <span class="video-news-title">Brgy. Bungtod</span>
+                            </div>
+                            <div class="tiktok-video-frame">
+                                <iframe src="https://www.tiktok.com/embed/v2/7681506934511406344" loading="lazy" allow="encrypted-media;" allowfullscreen></iframe>
+                            </div>
+                        </div>
+                        <div class="video-news-item">
+                            <div class="video-news-header">
+                                <span class="video-num">34.</span>
+                                <span class="video-news-title">Brgy. Gairan</span>
+                            </div>
+                            <div class="tiktok-video-frame">
+                                <iframe src="https://www.tiktok.com/embed/v2/7690733283256110344" loading="lazy" allow="encrypted-media;" allowfullscreen></iframe>
+                            </div>
+                        </div>
+                        <div class="video-news-item">
+                            <div class="video-news-header">
+                                <span class="video-num">35.</span>
+                                <span class="video-news-title">MAGLIVE IN</span>
+                            </div>
+                            <div class="tiktok-video-frame">
+                                <iframe src="https://www.tiktok.com/embed/v2/7692238510765477127" loading="lazy" allow="encrypted-media;" allowfullscreen></iframe>
+                            </div>
+                        </div>
+                        <div class="video-news-item">
+                            <div class="video-news-header">
+                                <span class="video-num">36.</span>
+                                <span class="video-news-title">FORMER CBBPAT of Bogo City, Cebu</span>
+                            </div>
+                            <div class="tiktok-video-frame">
+                                <iframe src="https://www.tiktok.com/embed/v2/7698553462694382900" loading="lazy" allow="encrypted-media;" allowfullscreen></iframe>
+                            </div>
+                        </div>
+                        <div class="video-news-item">
+                            <div class="video-news-header">
+                                <span class="video-num">37.</span>
+                                <span class="video-news-title">Brgy. Sambag</span>
+                            </div>
+                            <div class="tiktok-video-frame">
+                                <iframe src="https://www.tiktok.com/embed/v2/7703201009299885330" loading="lazy" allow="encrypted-media;" allowfullscreen></iframe>
+                            </div>
+                        </div>
+                        <div class="video-news-item">
+                            <div class="video-news-header">
+                                <span class="video-num">38.</span>
+                                <span class="video-news-title">Brgy. Dakit</span>
+                            </div>
+                            <div class="tiktok-video-frame">
+                                <iframe src="https://www.tiktok.com/embed/v2/7709328651417865490" loading="lazy" allow="encrypted-media;" allowfullscreen></iframe>
+                            </div>
+                        </div>
+                        <div class="video-news-item">
+                            <div class="video-news-header">
+                                <span class="video-num">39.</span>
+                                <span class="video-news-title">Brgy. Dakit</span>
+                            </div>
+                            <div class="tiktok-video-frame">
+                                <iframe src="https://www.tiktok.com/embed/v2/7713568385086360840" loading="lazy" allow="encrypted-media;" allowfullscreen></iframe>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- BOGO CITY, CEBU COMPILATION -->
                 <article class="blog-post" data-cat="bogo">
                     <div class="blog-date">Bogo City, Cebu • Compilation (From 2021 Up to Today)</div>
                     <h2 class="blog-title">BOGO CITY, CEBU BUYBUST / RAID COMPILATION (FROM 2021 UP TO TODAY)</h2>
@@ -511,6 +934,7 @@ Your chorus goes here...</div>
                     </div>
                 </article>
 
+                <!-- BAYBAY CITY, LEYTE ARTICLES -->
                 <article class="blog-post" data-cat="baybay">
                     <div class="blog-date">Baybay City, Leyte • Leyte Samar Daily News</div>
                     <h2 class="blog-title">5 Drug Suspects Arrested in PDEA Operation in Baybay City</h2>
@@ -525,6 +949,7 @@ Your chorus goes here...</div>
                     <a href="https://www.facebook.com/share/p/1VzsSBsAMS/" target="_blank" rel="noopener noreferrer" class="article-link-btn">View Post on DYRG 101.5 FM Blue Radio →</a>
                 </article>
 
+                <!-- SONG STORIES -->
                 <article class="blog-post" data-cat="stories">
                     <div class="blog-date">Song Stories • December 29, 2026</div>
                     <h2 class="blog-title">The Story Behind "Huwag Mong Sayangin"</h2>
