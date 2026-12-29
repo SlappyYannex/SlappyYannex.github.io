@@ -576,6 +576,13 @@
             .blog-list { margin-right: 0; max-width: 840px; }
         }
 
+        .section-sort-tools { display:flex; flex-wrap:wrap; align-items:center; justify-content:flex-end; gap:9px; margin: 12px auto 16px; max-width: 840px; color:var(--text-muted); font-size:.88rem; }
+        .section-sort-tools label { font-weight:700; }
+        .section-sort-tools select { border:1px solid rgba(251,191,36,.45); border-radius:999px; padding:8px 12px; background:#171020; color:var(--text-main); font:inherit; }
+        .track-share-link { margin-top:12px; }
+        .track-share-link, .post-share-link { display:inline-block; }
+        .section-sort-tools select:focus-visible, .track-share-link:focus-visible { outline:3px solid #fbbf24; outline-offset:3px; }
+
         /* Blog Posts */
         .blog-list {
             display: flex;
@@ -1446,6 +1453,7 @@
     <main class="container" id="main-content">
         <!-- MUSIC SECTION -->
         <div id="music-section" class="section">
+            <div class="section-sort-tools"><label for="music-sort">Sort songs:</label><select id="music-sort"><option value="date-desc">Newest first</option><option value="name-asc">Name (A–Z)</option><option value="name-desc">Name (Z–A)</option></select></div>
             <div class="music-grid">
 
                 <div class="track-card">
@@ -1795,6 +1803,8 @@ Your chorus goes here...</div>
                 <label for="cat-stories" class="cat-label lbl-stories">Song Stories</label>
                 <label for="cat-range999" class="cat-label lbl-range999">Range 999 Case</label>
             </div>
+
+            <div class="section-sort-tools"><label for="blog-sort">Sort this section:</label><select id="blog-sort"><option value="date-desc">Date (newest first)</option><option value="date-asc">Date (oldest first)</option><option value="name-asc">Name (A–Z)</option><option value="name-desc">Name (Z–A)</option></select></div>
 
             <div class="section-share-tools" aria-label="Share this news category">
                 <p id="section-share-hint">Choose a category, then copy its direct link to share.</p>
@@ -2892,15 +2902,14 @@ Your chorus goes here...</div>
 
 
 
-    // Shareable category and article URLs. Hash links work on GitHub Pages and
-    // open the correct category/article even when shared from Facebook.
+    // Shareable article links and per-section sorting.
     (() => {
         const baseUrl = window.location.origin + window.location.pathname;
         const categoryMap = {
             all: { radio: 'cat-all', slug: 'all-posts', label: 'All Posts' },
             bogo: { radio: 'cat-bogo', slug: 'bogo-city-news', label: 'Bogo City, Cebu' },
             baybay: { radio: 'cat-baybay', slug: 'baybay-city-news', label: 'Baybay City, Leyte' },
-            carmen: { radio: 'cat-carmen', slug: 'carmen-cebu-news', label: 'Carmen, Cebu News' },
+            carmen: { radio: 'cat-carmen', slug: 'carmen-cebu-news', label: 'Carmen, Cebu' },
             videos: { radio: 'cat-videos', slug: 'video-news', label: 'Video News' },
             stories: { radio: 'cat-stories', slug: 'song-stories', label: 'Song Stories' },
             range999: { radio: 'cat-range999', slug: 'range-999-case', label: 'Range 999 Case' }
@@ -2911,13 +2920,34 @@ Your chorus goes here...</div>
         const hint = document.getElementById('section-share-hint');
         const archive = document.getElementById('latest-posts-list');
         const blogSection = document.getElementById('blog-section');
+        const blogList = document.querySelector('#blog-section .blog-list');
+        const musicGrid = document.querySelector('#music-section .music-grid');
+        const blogSort = document.getElementById('blog-sort');
+        const musicSort = document.getElementById('music-sort');
 
         function activeCategory() {
             const selected = document.querySelector('input[name="blog-cat"]:checked');
-            const entry = Object.entries(categoryMap).find(([, value]) => value.radio === selected?.id);
-            return entry ? entry[0] : 'all';
+            return Object.entries(categoryMap).find(([, value]) => value.radio === selected?.id)?.[0] || 'all';
         }
         function categoryUrl(key) { return baseUrl + '#' + categoryMap[key].slug; }
+        function titleOf(element, selector) { return element.querySelector(selector)?.textContent.trim() || 'Untitled'; }
+        function dateOf(post) {
+            if (post.dataset.published) return Date.parse(post.dataset.published) || 0;
+            const text = post.querySelector('.blog-date')?.textContent || '';
+            const iso = text.match(/\b(20\d{2})-(\d{2})-(\d{2})\b/);
+            if (iso) return Date.parse(iso[0] + 'T12:00:00');
+            const parsed = Date.parse(text);
+            return Number.isNaN(parsed) ? 0 : parsed;
+        }
+        function sortItems(items, mode, getTitle, getDate) {
+            return items.sort((a, b) => {
+                if (mode === 'name-asc') return getTitle(a).localeCompare(getTitle(b), undefined, {sensitivity:'base'});
+                if (mode === 'name-desc') return getTitle(b).localeCompare(getTitle(a), undefined, {sensitivity:'base'});
+                const diff = getDate(b) - getDate(a);
+                if (diff) return mode === 'date-asc' ? -diff : diff;
+                return mode === 'date-asc' ? 0 : 0;
+            });
+        }
         function selectCategory(key, scrollToSection = false) {
             const entry = categoryMap[key] || categoryMap.all;
             const radio = document.getElementById(entry.radio);
@@ -2937,60 +2967,74 @@ Your chorus goes here...</div>
                 return true;
             } catch (_) { window.prompt('Copy this link:', value); return false; }
         }
-        copyButton?.addEventListener('click', async () => {
-            const key = activeCategory();
-            const ok = await copyText(categoryUrl(key));
-            copyButton.textContent = ok ? '✓ Section link copied' : 'Copy the link shown';
-            window.setTimeout(() => { copyButton.textContent = '🔗 Copy link to this section'; }, 2200);
-        });
-        document.querySelectorAll('input[name="blog-cat"]').forEach((radio) => {
-            radio.addEventListener('change', () => {
-                const key = Object.keys(categoryMap).find((name) => categoryMap[name].radio === radio.id) || 'all';
-                history.replaceState(null, '', categoryUrl(key));
-                if (hint) hint.textContent = 'Share the ' + categoryMap[key].label + ' section with this direct link.';
-                renderPreviousPosts(key);
+        function addShareButton(element, title, className) {
+            if (element.querySelector(':scope > .post-share-link, :scope > .track-share-link')) return;
+            if (!element.id) {
+                const slug = title.toLowerCase().normalize('NFKD').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 60) || 'content';
+                element.id = slug;
+                let suffix = 2;
+                while (document.querySelectorAll('#' + CSS.escape(element.id)).length > 1) element.id = slug + '-' + suffix++;
+            }
+            const button = document.createElement('button');
+            button.type = 'button'; button.className = className;
+            button.textContent = '🔗 Copy link to this ' + (className.includes('track') ? 'song' : 'post');
+            button.addEventListener('click', async () => {
+                const ok = await copyText(baseUrl + '#' + encodeURIComponent(element.id));
+                button.textContent = ok ? '✓ Link copied' : 'Copy the link shown';
+                window.setTimeout(() => { button.textContent = '🔗 Copy link to this ' + (className.includes('track') ? 'song' : 'post'); }, 2200);
             });
-        });
+            element.appendChild(button);
+        }
+        const posts = [...document.querySelectorAll('.blog-post')];
+        posts.forEach(post => addShareButton(post, titleOf(post, '.blog-title'), 'post-share-link'));
+        const tracks = [...document.querySelectorAll('#music-section .track-card')];
+        tracks.forEach(track => addShareButton(track, titleOf(track, '.track-title'), 'post-share-link track-share-link'));
+
         function renderPreviousPosts(key = activeCategory()) {
             if (!archive) return;
             archive.replaceChildren();
-            const posts = [...document.querySelectorAll('.blog-post')].filter(post => key === 'all' || post.dataset.cat === key);
-            // Give every article a stable in-page destination, including older articles without an authored ID.
-            posts.forEach((post, index) => {
-                if (!post.id) {
-                    const title = post.querySelector('.blog-title')?.textContent.trim() || 'news-post';
-                    const slug = title.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 65);
-                    post.id = 'news-' + (slug || 'post') + '-' + index;
-                }
-            });
-            // Articles are authored newest-last in the HTML, so show the newest first.
-            const latest = posts.slice().reverse();
-            if (!latest.length) {
-                const empty = document.createElement('span');
-                empty.className = 'latest-post-empty';
-                empty.textContent = 'No articles in this section yet.';
-                archive.appendChild(empty);
-                return;
+            const items = posts.filter(post => key === 'all' || post.dataset.cat === key);
+            sortItems(items, blogSort?.value || 'date-desc', p => titleOf(p, '.blog-title'), dateOf);
+            if (!items.length) {
+                const empty = document.createElement('span'); empty.className = 'latest-post-empty';
+                empty.textContent = 'No articles in this section yet.'; archive.appendChild(empty); return;
             }
-            latest.forEach(post => {
-                const title = post.querySelector('.blog-title')?.textContent.trim() || 'News post';
-                const category = categoryMap[post.dataset.cat]?.label || 'News';
-                const link = document.createElement('a');
-                link.className = 'latest-post-card';
-                link.href = '#' + post.id;
-                const meta = document.createElement('small');
-                meta.textContent = category;
-                const heading = document.createElement('strong');
-                heading.textContent = title;
+            items.forEach(post => {
+                const link = document.createElement('a'); link.className = 'latest-post-card'; link.href = '#' + post.id;
+                const meta = document.createElement('small'); meta.textContent = categoryMap[post.dataset.cat]?.label || 'News';
+                const heading = document.createElement('strong'); heading.textContent = titleOf(post, '.blog-title');
                 link.append(meta, heading);
-                link.addEventListener('click', event => {
-                    event.preventDefault();
-                    history.pushState(null, '', '#' + post.id);
-                    openHash('#' + post.id, true);
-                });
+                link.addEventListener('click', event => { event.preventDefault(); history.pushState(null, '', '#' + post.id); openHash('#' + post.id, true); });
                 archive.appendChild(link);
             });
         }
+        function applyBlogSort() {
+            const key = activeCategory();
+            const visible = posts.filter(post => key === 'all' || post.dataset.cat === key);
+            const sorted = sortItems(visible, blogSort?.value || 'date-desc', p => titleOf(p, '.blog-title'), dateOf);
+            // Reorder all posts while retaining category filtering and stable IDs.
+            const hidden = posts.filter(post => !visible.includes(post));
+            [...sorted, ...hidden].forEach(post => blogList.appendChild(post));
+            renderPreviousPosts(key);
+        }
+        function applyMusicSort() {
+            if (!musicGrid) return;
+            const items = sortItems([...musicGrid.querySelectorAll('.track-card')], musicSort?.value || 'date-desc', t => titleOf(t, '.track-title'), () => 0);
+            items.forEach(item => musicGrid.appendChild(item));
+        }
+        copyButton?.addEventListener('click', async () => {
+            const key = activeCategory(); const ok = await copyText(categoryUrl(key));
+            copyButton.textContent = ok ? '✓ Section link copied' : 'Copy the link shown';
+            window.setTimeout(() => { copyButton.textContent = '🔗 Copy link to this section'; }, 2200);
+        });
+        document.querySelectorAll('input[name="blog-cat"]').forEach(radio => radio.addEventListener('change', () => {
+            const key = Object.keys(categoryMap).find(name => categoryMap[name].radio === radio.id) || 'all';
+            history.replaceState(null, '', categoryUrl(key));
+            if (hint) hint.textContent = 'Share the ' + categoryMap[key].label + ' section with this direct link.';
+            applyBlogSort();
+        }));
+        blogSort?.addEventListener('change', applyBlogSort);
+        musicSort?.addEventListener('change', applyMusicSort);
         function openHash(hash, scroll = true) {
             if (!hash || hash === '#') return false;
             const raw = decodeURIComponent(hash.slice(1));
@@ -3000,24 +3044,17 @@ Your chorus goes here...</div>
                 if (scroll) post.scrollIntoView({ behavior: 'auto', block: 'start' });
                 return true;
             }
+            const track = document.getElementById(raw);
+            if (track?.classList.contains('track-card')) {
+                document.getElementById('tab-music')?.click();
+                if (scroll) track.scrollIntoView({behavior:'auto', block:'start'});
+                return true;
+            }
             const key = slugToCategory[raw];
-            if (key) { selectCategory(key, scroll); renderPreviousPosts(key); return true; }
+            if (key) { selectCategory(key, scroll); applyBlogSort(); return true; }
             return false;
         }
-        // Add a direct-share button to each article so a specific post can be shared too.
-        document.querySelectorAll('.blog-post').forEach(post => {
-            if (!post.id || post.querySelector('.post-share-link')) return;
-            const button = document.createElement('button');
-            button.type = 'button'; button.className = 'post-share-link';
-            button.textContent = '🔗 Copy link to this post';
-            button.addEventListener('click', async () => {
-                const ok = await copyText(baseUrl + '#' + post.id);
-                button.textContent = ok ? '✓ Post link copied' : 'Copy the link shown';
-                window.setTimeout(() => { button.textContent = '🔗 Copy link to this post'; }, 2200);
-            });
-            post.appendChild(button);
-        });
-        renderPreviousPosts('all');
+        applyBlogSort(); applyMusicSort();
         if (window.location.hash) openHash(window.location.hash, true);
         else if (hint) hint.textContent = 'Choose a category, then copy its direct link to share.';
         window.addEventListener('hashchange', () => openHash(window.location.hash, true));
