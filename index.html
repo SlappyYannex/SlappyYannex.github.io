@@ -334,7 +334,8 @@
             color: #fde68a;
         }
         #tab-music:checked ~ header .label-music,
-        #tab-blog:checked ~ header .label-blog {
+        #tab-blog:checked ~ header .label-blog,
+        #tab-media:checked ~ header .label-media {
             background: linear-gradient(135deg, #7e22ce 0%, #c2410c 100%);
             color: #ffffff;
             box-shadow: 0 0 20px rgba(249, 115, 22, 0.45), 0 0 12px rgba(168, 85, 247, 0.6);
@@ -349,7 +350,8 @@
         }
         .section { display: none; }
         #tab-music:checked ~ .container #music-section,
-        #tab-blog:checked ~ .container #blog-section { display: block; }
+        #tab-blog:checked ~ .container #blog-section,
+        #tab-media:checked ~ .container #media-section { display: block; }
 
         /* Music Section — Grimoire Cards */
         .music-grid {
@@ -1200,6 +1202,40 @@
             .night-bat, .night-candle, header h1, header h1::before, header h1::after { animation: none !important; }
         }
 
+
+        /* Photo & video albums */
+        .media-hub { color: var(--text-main, #f5eaff); }
+        .media-intro { text-align: center; margin: 0 auto 22px; max-width: 700px; color: #d8c8e8; }
+        .media-panel { background: rgba(18, 12, 28, .92); border: 1px solid rgba(192,132,252,.28); border-radius: 18px; padding: 18px; margin: 18px 0; box-shadow: 0 10px 30px rgba(0,0,0,.28); }
+        .media-panel h2, .media-panel h3 { margin-top: 0; color: #f3d7ff; }
+        .media-actions, .media-form-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+        .media-hub input:not([type=file]), .media-hub textarea, .media-hub select { width: 100%; min-width: 0; padding: 11px 12px; color: #fff; background: #100b18; border: 1px solid rgba(216,180,254,.35); border-radius: 10px; font: inherit; }
+        .media-hub textarea { min-height: 78px; resize: vertical; }
+        .media-hub label { display: block; color: #dfc8ef; font-size: .9rem; margin: 9px 0 5px; }
+        .media-btn { border: 1px solid rgba(216,180,254,.45); border-radius: 999px; padding: 10px 16px; background: linear-gradient(135deg,#6b21a8,#9a3412); color: white; font-weight: 700; cursor: pointer; }
+        .media-btn.secondary { background: #21152d; }
+        .media-btn.danger { background: #571b2b; }
+        .media-btn:disabled { opacity: .55; cursor: wait; }
+        .media-status { min-height: 1.4em; color: #fcdba8; margin: 10px 0 0; overflow-wrap: anywhere; }
+        .album-grid { display: grid; grid-template-columns: repeat(auto-fill,minmax(220px,1fr)); gap: 15px; }
+        .album-card { border: 1px solid rgba(216,180,254,.25); border-radius: 14px; overflow: hidden; background: rgba(10,7,16,.8); }
+        .album-cover { width: 100%; aspect-ratio: 16/10; object-fit: cover; display: block; background: #09060e; }
+        .album-cover-placeholder { display:grid; place-items:center; aspect-ratio:16/10; font-size:2.2rem; background: radial-gradient(circle,#39204c,#0a0710 70%); }
+        .album-card-body { padding: 13px; }
+        .album-card h3 { margin: 0 0 6px; font-size: 1.05rem; }
+        .album-card p { color: #cbb8d9; font-size: .9rem; margin: 0 0 12px; }
+        .album-card .media-actions { gap: 7px; }
+        .album-card .media-btn { font-size: .78rem; padding: 7px 10px; }
+        .media-items { display: grid; grid-template-columns: repeat(auto-fill,minmax(160px,1fr)); gap: 12px; margin-top: 14px; }
+        .media-item { position: relative; background: #0b0710; border: 1px solid rgba(216,180,254,.22); border-radius: 12px; overflow: hidden; }
+        .media-item img, .media-item video { width: 100%; aspect-ratio: 4/5; object-fit: cover; display: block; background: #000; }
+        .media-item figcaption { padding: 8px; font-size: .82rem; color: #eadcf5; overflow-wrap: anywhere; }
+        .media-item .media-delete { margin: 0 8px 9px; font-size: .75rem; padding: 6px 9px; }
+        .media-hidden { display: none !important; }
+        .media-auth-grid { display: grid; grid-template-columns: repeat(auto-fit,minmax(190px,1fr)); gap: 10px; }
+        .media-note { font-size: .85rem; color: #bcaacb; }
+        @media (max-width: 560px) { .media-panel { padding: 13px; } .media-actions .media-btn { flex: 1 1 auto; } .media-items { grid-template-columns: repeat(2,minmax(0,1fr)); } }
+
     </style>
 </head>
 <body>
@@ -1217,6 +1253,7 @@
 
     <input type="radio" name="nav-tab" id="tab-music" checked>
     <input type="radio" name="nav-tab" id="tab-blog">
+    <input type="radio" name="nav-tab" id="tab-media">
 
     <header>
         <div class="occult-sigils">☽ ✦ 🕯️ ✦ ☾</div>
@@ -1322,6 +1359,7 @@
         <div class="nav-tabs">
             <label for="tab-music" class="tab-label label-music">✦ Songs &amp; Lyrics</label>
             <label for="tab-blog" class="tab-label label-blog">🕯️ Song Stories &amp; Blog</label>
+            <label for="tab-media" class="tab-label label-media">📷 Photo &amp; Video Albums</label>
         </div>
 
         <div class="site-search" role="search">
@@ -2269,6 +2307,60 @@ Your chorus goes here...</div>
                 </article>
             </div>
         </div>
+
+        <!-- PHOTO & VIDEO ALBUMS: public gallery plus owner-only management -->
+        <section id="media-section" class="section media-hub" aria-labelledby="media-heading">
+            <h2 id="media-heading" style="text-align:center;color:#f3d7ff">📷 Photo &amp; Video Albums</h2>
+            <p class="media-intro">Browse published memories, photo collections and videos. The site owner can sign in to create albums and upload media.</p>
+            <div class="media-panel" id="media-auth-panel">
+                <h3>Administrator access</h3>
+                <p class="media-note">Sign in with the administrator account created in Supabase Authentication. Visitors do not need to sign in to view published albums.</p>
+                <div id="media-login-form" class="media-auth-grid">
+                    <div><label for="media-email">Administrator email</label><input id="media-email" type="email" autocomplete="username" placeholder="Your admin email"></div>
+                    <div><label for="media-password">Password</label><input id="media-password" type="password" autocomplete="current-password" placeholder="Your password"></div>
+                </div>
+                <div class="media-actions" style="margin-top:12px">
+                    <button class="media-btn" id="media-login" type="button">Sign in</button>
+                    <button class="media-btn secondary media-hidden" id="media-logout" type="button">Sign out</button>
+                </div>
+                <p class="media-status" id="media-auth-status" role="status" aria-live="polite">Gallery is loading…</p>
+            </div>
+
+            <div class="media-panel media-hidden" id="media-admin-panel">
+                <h3>Manage your albums</h3>
+                <div class="media-auth-grid">
+                    <div><label for="new-album-title">Album title</label><input id="new-album-title" maxlength="120" placeholder="e.g. Family Events 2026"></div>
+                    <div><label for="new-album-description">Description</label><textarea id="new-album-description" maxlength="1000" placeholder="Describe this collection"></textarea></div>
+                </div>
+                <label style="display:flex;align-items:center;gap:8px"><input id="new-album-published" type="checkbox" style="width:auto"> Publish album for visitors</label>
+                <button class="media-btn" id="create-album" type="button">＋ Create album</button>
+                <hr style="border-color:rgba(216,180,254,.2);margin:18px 0">
+                <h3>Upload photos or videos</h3>
+                <label for="upload-album">Choose an album</label>
+                <select id="upload-album"><option value="">Create an album first</option></select>
+                <label for="media-files">Choose photos and/or videos</label>
+                <input id="media-files" type="file" accept="image/*,video/*" multiple>
+                <p class="media-note">Large video uploads may take time and are subject to your Supabase Storage limits. Keep uploads reasonably sized.</p>
+                <button class="media-btn" id="upload-media" type="button">Upload selected files</button>
+                <p class="media-status" id="media-upload-status" role="status" aria-live="polite"></p>
+            </div>
+
+            <div class="media-panel">
+                <div class="media-actions" style="justify-content:space-between">
+                    <h3 style="margin:0">Albums</h3>
+                    <button class="media-btn secondary" id="refresh-albums" type="button">↻ Refresh</button>
+                </div>
+                <div class="album-grid" id="album-grid" style="margin-top:15px"></div>
+                <p class="media-status" id="media-gallery-status" role="status" aria-live="polite"></p>
+            </div>
+            <div class="media-panel media-hidden" id="album-detail-panel">
+                <div class="media-actions" style="justify-content:space-between">
+                    <div><h3 id="album-detail-title" style="margin:0"></h3><p id="album-detail-description" class="media-note"></p></div>
+                    <button class="media-btn secondary" id="close-album" type="button">← All albums</button>
+                </div>
+                <div class="media-items" id="album-media-items"></div>
+            </div>
+        </section>
     </main>
 
     <footer>
@@ -2276,6 +2368,213 @@ Your chorus goes here...</div>
         <p>All Lyrics &amp; Blog Posts © 2026 Ryan Comporal Vines. All Rights Reserved.</p>
     </footer>
 
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+(() => {
+    "use strict";
+    const SUPABASE_URL = "https://gvtpzjbiutlpofeoweiz.supabase.co";
+    const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_8QsfuOlYjFs7tnB1tRHsRA_9UNjB3fM";
+    const ADMIN_USER_ID = "0431f938-4698-4959-beff-d90c01149115";
+    const BUCKET = "website-media";
+    const client = window.supabase?.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
+    const $ = (id) => document.getElementById(id);
+    if (!client || !$('media-section')) return;
+
+    let currentUser = null;
+    let albumsCache = [];
+    let activeAlbum = null;
+    const authStatus = $('media-auth-status');
+    const galleryStatus = $('media-gallery-status');
+    const uploadStatus = $('media-upload-status');
+    const say = (el, message) => { if (el) el.textContent = message; };
+    const escapeText = (value) => String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+    const publicUrl = (path) => client.storage.from(BUCKET).getPublicUrl(path).data.publicUrl;
+    const isAdmin = () => Boolean(currentUser && currentUser.id === ADMIN_USER_ID);
+
+    function updateAuthUI() {
+        $('media-login-form').classList.toggle('media-hidden', Boolean(currentUser));
+        $('media-login').classList.toggle('media-hidden', Boolean(currentUser));
+        $('media-logout').classList.toggle('media-hidden', !currentUser);
+        $('media-admin-panel').classList.toggle('media-hidden', !isAdmin());
+        if (currentUser && !isAdmin()) say(authStatus, 'Signed in, but this account is not authorized to manage this gallery.');
+        else if (isAdmin()) say(authStatus, 'Signed in as the website administrator. You can manage albums and uploads.');
+        else say(authStatus, 'Not signed in. Published albums are visible to everyone.');
+    }
+
+    async function loadAlbums() {
+        say(galleryStatus, 'Loading albums…');
+        let query = client.from('albums').select('*').order('created_at', { ascending: false });
+        if (!isAdmin()) query = query.eq('is_published', true);
+        const { data, error } = await query;
+        if (error) { say(galleryStatus, 'Could not load albums: ' + error.message); return; }
+        albumsCache = data || [];
+        const select = $('upload-album');
+        if (select) {
+            select.innerHTML = albumsCache.length ? albumsCache.map(a => `<option value="${escapeText(a.id)}">${escapeText(a.title)}</option>`).join('') : '<option value="">Create an album first</option>';
+        }
+        const grid = $('album-grid');
+        grid.innerHTML = '';
+        if (!albumsCache.length) {
+            say(galleryStatus, isAdmin() ? 'No albums yet. Create your first album above.' : 'No published albums yet. Please check back soon.');
+            return;
+        }
+        say(galleryStatus, `${albumsCache.length} album(s)`);
+        albumsCache.forEach(album => {
+            const card = document.createElement('article');
+            card.className = 'album-card';
+            const cover = album.cover_path ? `<img class="album-cover" src="${escapeText(publicUrl(album.cover_path))}" alt="Cover for ${escapeText(album.title)}" loading="lazy">` : '<div class="album-cover-placeholder" aria-hidden="true">✦ 📷 ✦</div>';
+            card.innerHTML = `${cover}<div class="album-card-body"><h3>${escapeText(album.title)}</h3><p>${escapeText(album.description || 'A collection of photos and videos.')}</p><div class="media-actions"><button class="media-btn open-album" type="button">Open album</button>${isAdmin() ? `<button class="media-btn secondary edit-album" type="button">Edit</button><button class="media-btn danger delete-album" type="button">Delete</button>` : ''}</div></div>`;
+            card.querySelector('.open-album').addEventListener('click', () => openAlbum(album));
+            if (isAdmin()) {
+                card.querySelector('.edit-album').addEventListener('click', () => editAlbum(album));
+                card.querySelector('.delete-album').addEventListener('click', () => deleteAlbum(album));
+            }
+            grid.appendChild(card);
+        });
+    }
+
+    async function openAlbum(album) {
+        activeAlbum = album;
+        $('album-detail-panel').classList.remove('media-hidden');
+        $('album-detail-title').textContent = album.title;
+        $('album-detail-description').textContent = album.description || '';
+        $('album-media-items').innerHTML = '<p>Loading media…</p>';
+        const { data, error } = await client.from('album_media').select('*').eq('album_id', album.id).order('created_at', { ascending: false });
+        const holder = $('album-media-items');
+        holder.innerHTML = '';
+        if (error) { holder.textContent = 'Could not load media: ' + error.message; return; }
+        if (!data?.length) { holder.textContent = 'This album does not contain any media yet.'; return; }
+        data.forEach(item => {
+            const figure = document.createElement('figure');
+            figure.className = 'media-item';
+            const url = publicUrl(item.file_path);
+            const media = item.media_type === 'video'
+                ? `<video controls playsinline preload="metadata" src="${escapeText(url)}"></video>`
+                : `<a href="${escapeText(url)}" target="_blank" rel="noopener"><img loading="lazy" src="${escapeText(url)}" alt="${escapeText(item.title || 'Album photo')}"></a>`;
+            figure.innerHTML = `${media}<figcaption>${escapeText(item.title || item.file_path.split('/').pop())}</figcaption>${isAdmin() ? '<button class="media-btn danger media-delete" type="button">Delete media</button>' : ''}`;
+            if (isAdmin()) figure.querySelector('.media-delete').addEventListener('click', () => deleteMedia(item));
+            holder.appendChild(figure);
+        });
+    }
+
+    async function editAlbum(album) {
+        const title = prompt('Album title:', album.title);
+        if (title === null) return;
+        if (!title.trim()) { alert('Album title cannot be blank.'); return; }
+        const description = prompt('Album description:', album.description || '');
+        if (description === null) return;
+        const published = confirm('Make this album visible to public visitors? Choose Cancel to keep it unpublished.');
+        const { error } = await client.from('albums').update({ title: title.trim(), description: description.trim(), is_published: published }).eq('id', album.id);
+        if (error) { alert('Could not update album: ' + error.message); return; }
+        await loadAlbums();
+        if (activeAlbum?.id === album.id) openAlbum({ ...album, title: title.trim(), description: description.trim(), is_published: published });
+    }
+
+    async function deleteAlbum(album) {
+        if (!confirm(`Delete the album “${album.title}” and its media records? This cannot be undone.`)) return;
+        const { data: files, error: readError } = await client.from('album_media').select('file_path').eq('album_id', album.id);
+        if (readError) { alert('Could not check album files: ' + readError.message); return; }
+        const paths = (files || []).map(x => x.file_path);
+        if (paths.length) {
+            const { error: storageError } = await client.storage.from(BUCKET).remove(paths);
+            if (storageError) { alert('Could not remove stored files: ' + storageError.message); return; }
+        }
+        const { error } = await client.from('albums').delete().eq('id', album.id);
+        if (error) { alert('Could not delete album: ' + error.message); return; }
+        if (activeAlbum?.id === album.id) { activeAlbum = null; $('album-detail-panel').classList.add('media-hidden'); }
+        await loadAlbums();
+    }
+
+    async function deleteMedia(item) {
+        if (!confirm('Delete this photo or video permanently?')) return;
+        const { error: storageError } = await client.storage.from(BUCKET).remove([item.file_path]);
+        if (storageError) { alert('Could not delete stored file: ' + storageError.message); return; }
+        const { error } = await client.from('album_media').delete().eq('id', item.id);
+        if (error) { alert('File removed, but its database record could not be deleted: ' + error.message); return; }
+        if (activeAlbum) openAlbum(activeAlbum);
+    }
+
+    $('media-login').addEventListener('click', async () => {
+        const email = $('media-email').value.trim();
+        const password = $('media-password').value;
+        if (!email || !password) { say(authStatus, 'Enter your administrator email and password.'); return; }
+        $('media-login').disabled = true;
+        say(authStatus, 'Signing in…');
+        const { data, error } = await client.auth.signInWithPassword({ email, password });
+        $('media-login').disabled = false;
+        if (error) { say(authStatus, 'Sign-in failed: ' + error.message); return; }
+        currentUser = data.user;
+        updateAuthUI();
+        await loadAlbums();
+    });
+    $('media-logout').addEventListener('click', async () => {
+        const { error } = await client.auth.signOut();
+        if (error) { say(authStatus, 'Sign-out failed: ' + error.message); return; }
+        currentUser = null; activeAlbum = null;
+        $('album-detail-panel').classList.add('media-hidden');
+        updateAuthUI(); await loadAlbums();
+    });
+    $('create-album').addEventListener('click', async () => {
+        if (!isAdmin()) return;
+        const title = $('new-album-title').value.trim();
+        if (!title) { say(uploadStatus, 'Enter an album title first.'); return; }
+        const { error } = await client.from('albums').insert({ title, description: $('new-album-description').value.trim(), is_published: $('new-album-published').checked });
+        if (error) { say(uploadStatus, 'Could not create album: ' + error.message); return; }
+        $('new-album-title').value = ''; $('new-album-description').value = ''; $('new-album-published').checked = false;
+        say(uploadStatus, 'Album created.'); await loadAlbums();
+    });
+    $('upload-media').addEventListener('click', async () => {
+        if (!isAdmin()) return;
+        const albumId = $('upload-album').value;
+        const files = Array.from($('media-files').files || []);
+        if (!albumId) { say(uploadStatus, 'Choose an album first.'); return; }
+        if (!files.length) { say(uploadStatus, 'Choose at least one photo or video.'); return; }
+        const button = $('upload-media'); button.disabled = true;
+        let uploaded = 0;
+        for (const file of files) {
+            const type = file.type.startsWith('image/') ? 'image' : file.type.startsWith('video/') ? 'video' : null;
+            if (!type) { say(uploadStatus, `Skipped unsupported file: ${file.name}`); continue; }
+            const safeName = file.name.normalize('NFKD').replace(/[^a-zA-Z0-9._-]+/g, '-').replace(/^-+|-+$/g, '').slice(-120) || 'upload';
+            const path = `${albumId}/${Date.now()}-${crypto.randomUUID()}-${safeName}`;
+            say(uploadStatus, `Uploading ${uploaded + 1} of ${files.length}: ${file.name}`);
+            const { error: storageError } = await client.storage.from(BUCKET).upload(path, file, { cacheControl: '3600', upsert: false, contentType: file.type || undefined });
+            if (storageError) { say(uploadStatus, `Upload failed for ${file.name}: ${storageError.message}`); continue; }
+            const { error: rowError } = await client.from('album_media').insert({ album_id: albumId, title: file.name, file_path: path, media_type: type });
+            if (rowError) {
+                await client.storage.from(BUCKET).remove([path]);
+                say(uploadStatus, `Could not save ${file.name} in the album: ${rowError.message}`);
+                continue;
+            }
+            if (type === 'image') {
+                const album = albumsCache.find(a => a.id === albumId);
+                if (album && !album.cover_path) await client.from('albums').update({ cover_path: path }).eq('id', albumId);
+            }
+            uploaded++;
+        }
+        button.disabled = false;
+        $('media-files').value = '';
+        say(uploadStatus, `Finished: ${uploaded} of ${files.length} file(s) uploaded.`);
+        await loadAlbums();
+        const album = albumsCache.find(a => a.id === albumId);
+        if (album) openAlbum(album);
+    });
+    $('refresh-albums').addEventListener('click', loadAlbums);
+    $('close-album').addEventListener('click', () => { activeAlbum = null; $('album-detail-panel').classList.add('media-hidden'); });
+
+    client.auth.getSession().then(({ data, error }) => {
+        if (error) say(authStatus, 'Could not check sign-in status: ' + error.message);
+        currentUser = data?.session?.user || null;
+        updateAuthUI();
+        loadAlbums();
+    });
+    client.auth.onAuthStateChange((_event, session) => {
+        currentUser = session?.user || null;
+        updateAuthUI();
+        loadAlbums();
+    });
+})();
+</script>
 
 <script>
 (() => {
