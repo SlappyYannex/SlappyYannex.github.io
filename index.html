@@ -11,6 +11,8 @@
     <meta name="twitter:card" content="summary">
     <title>Ryan Comporal Vines — Music &amp; Blog Studio</title>
     <style>
+        @import url('https://fonts.googleapis.com/css2?family=Creepster&family=UnifrakturCook:wght@700&display=swap');
+
         :root {
             --bg-void: #050308;
             --bg-abyss: #0c0713;
@@ -1001,12 +1003,183 @@
             display: block;
         }
 
+    
+        /* PURE-BLACK PARANORMAL NIGHT THEME */
+        :root {
+            --bg-void: #000000;
+            --bg-abyss: #030205;
+            --card-bg: rgba(9, 8, 13, 0.96);
+            --card-inner: rgba(2, 2, 4, 0.98);
+            --card-border: rgba(153, 115, 220, 0.25);
+            --occult-purple: #a78bfa;
+            --ember-orange: #d97706;
+            --ember-gold: #f5d58a;
+            --blood-crimson: #7f1d3a;
+            --text-main: #f4efff;
+            --text-muted: #aaa2b8;
+        }
+        html, body {
+            background: #000 !important;
+        }
+        body {
+            background-color: #000 !important;
+            background-image:
+                radial-gradient(ellipse at 50% 0%, rgba(91, 33, 182, 0.10), transparent 52%),
+                radial-gradient(circle at 50% 100%, rgba(120, 53, 15, 0.06), transparent 48%) !important;
+        }
+        header {
+            background: linear-gradient(180deg, rgba(10, 7, 15, .96), rgba(0, 0, 0, .94) 80%, #000) !important;
+            border-bottom-color: rgba(167, 139, 250, .24);
+        }
+        .track-card, .blog-post {
+            background: linear-gradient(145deg, rgba(13, 11, 18, .98), rgba(3, 3, 5, .98));
+            border-color: rgba(167, 139, 250, .22);
+        }
+        .paranormal-mist {
+            background:
+                radial-gradient(circle at 20% 80%, rgba(109, 40, 217, 0.08), transparent 42%),
+                radial-gradient(circle at 80% 20%, rgba(180, 120, 60, 0.045), transparent 42%);
+        }
+
+        /* Animated bats and candlelight stay behind all readable content. */
+        .night-decor {
+            position: fixed;
+            inset: 0;
+            z-index: 1;
+            overflow: hidden;
+            pointer-events: none;
+        }
+        .night-bat {
+            position: absolute;
+            display: block;
+            color: #17131e;
+            font-size: clamp(19px, 3vw, 31px);
+            opacity: .72;
+            filter: drop-shadow(0 0 7px rgba(139, 92, 246, .28));
+            animation: batGlide 23s linear infinite;
+            will-change: transform;
+        }
+        .bat-one { top: 17%; left: -8%; animation-duration: 26s; }
+        .bat-two { top: 39%; left: -12%; font-size: 22px; animation-delay: -8s; animation-duration: 31s; }
+        .bat-three { top: 66%; left: -10%; font-size: 17px; animation-delay: -15s; animation-duration: 28s; }
+        .bat-four { top: 83%; left: -9%; font-size: 24px; animation-delay: -20s; animation-duration: 35s; }
+        @keyframes batGlide {
+            0% { transform: translate3d(-5vw, 0, 0) rotate(-8deg) scale(.8); opacity: 0; }
+            8% { opacity: .68; }
+            48% { transform: translate3d(55vw, -34px, 0) rotate(7deg) scale(1.08); }
+            92% { opacity: .58; }
+            100% { transform: translate3d(115vw, 20px, 0) rotate(-5deg) scale(.85); opacity: 0; }
+        }
+        .night-candle {
+            position: fixed;
+            bottom: 14px;
+            z-index: 1;
+            font-size: 25px;
+            opacity: .68;
+            filter: drop-shadow(0 0 9px rgba(245, 158, 11, .38));
+            animation: candleFlicker 2.8s ease-in-out infinite alternate;
+        }
+        .candle-left { left: 12px; }
+        .candle-right { right: 12px; animation-delay: -1.3s; }
+        @keyframes candleFlicker {
+            0% { opacity: .48; transform: rotate(-2deg) scale(.96); filter: drop-shadow(0 0 5px rgba(217, 119, 6, .25)); }
+            45% { opacity: .82; transform: rotate(1deg) scale(1.03); filter: drop-shadow(0 0 13px rgba(245, 158, 11, .52)); }
+            100% { opacity: .62; transform: rotate(-1deg) scale(.99); filter: drop-shadow(0 0 8px rgba(245, 158, 11, .35)); }
+        }
+
+        /* Haunted wordmark: spectral lavender, silver and candle-gold shimmer. */
+        header h1 {
+            font-family: 'UnifrakturCook', 'Creepster', Georgia, serif !important;
+            font-size: clamp(2.25rem, 7vw, 4.05rem);
+            font-weight: 700;
+            letter-spacing: .035em;
+            line-height: 1.12;
+            background: linear-gradient(110deg, #7661a8 0%, #e8e1f7 22%, #9b7bd0 42%, #f2d49a 58%, #b6a4dc 76%, #eee8ff 100%);
+            background-size: 240% 100%;
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: spectralWordmark 7s ease-in-out infinite, spectralPulse 3.2s ease-in-out infinite alternate !important;
+            filter: drop-shadow(0 0 8px rgba(139, 92, 246, .42));
+        }
+        @keyframes spectralWordmark {
+            0%, 100% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+        }
+        @keyframes spectralPulse {
+            0% { filter: drop-shadow(0 0 5px rgba(139, 92, 246, .28)); opacity: .88; }
+            100% { filter: drop-shadow(0 0 16px rgba(196, 181, 253, .58)) drop-shadow(0 0 25px rgba(120, 53, 15, .2)); opacity: 1; }
+        }
+
+        /* Keep the existing banner animations, but harmonize their green tint with the black-violet palette. */
+        .cover-scene-svg {
+            filter: hue-rotate(235deg) saturate(.72) brightness(.88);
+        }
+        .title-divider {
+            background: linear-gradient(90deg, transparent, #5b3a91 24%, #b08b55 50%, #5b3a91 76%, transparent);
+            box-shadow: 0 0 12px rgba(139, 92, 246, .35);
+        }
+
+        /* TikTok preview iframe sits beneath a see-through tap-to-enable layer. */
+        .video-9-16 { isolation: isolate; background: #000; }
+        .video-9-16 .tiktok-preview-frame {
+            position: absolute;
+            inset: 0;
+            z-index: 1;
+            width: 100%;
+            height: 100%;
+            border: 0;
+            display: block;
+            background: #000;
+        }
+        .lazy-video-placeholder.tiktok-overlay {
+            position: absolute;
+            inset: 0;
+            z-index: 2;
+            min-height: 0;
+            background: linear-gradient(180deg, rgba(0,0,0,.08), rgba(0,0,0,.12)) !important;
+            border: 0;
+            color: #fff;
+            opacity: .76;
+            transition: opacity .25s ease, background .25s ease;
+        }
+        .lazy-video-placeholder.tiktok-overlay:hover,
+        .lazy-video-placeholder.tiktok-overlay:focus-visible {
+            opacity: 1;
+            background: rgba(0,0,0,.08) !important;
+        }
+        .tiktok-overlay .lazy-video-play {
+            background: rgba(0,0,0,.20);
+            border-color: rgba(245, 213, 138, .72);
+            color: #fff;
+            box-shadow: 0 0 15px rgba(139, 92, 246, .22);
+            backdrop-filter: blur(2px);
+        }
+        .tiktok-overlay .lazy-video-label {
+            color: #fff;
+            text-shadow: 0 2px 8px #000, 0 0 12px #000;
+            background: rgba(0,0,0,.28);
+            border-radius: 20px;
+            padding: 5px 12px;
+        }
+        @media (prefers-reduced-motion: reduce) {
+            .night-bat, .night-candle, header h1 { animation: none !important; }
+        }
+
     </style>
 </head>
 <body>
 
     <a class="skip-link" href="#main-content">Skip to content</a>
     <div class="paranormal-mist" aria-hidden="true"></div>
+    <div class="night-decor" aria-hidden="true">
+        <span class="night-bat bat-one">🦇</span>
+        <span class="night-bat bat-two">🦇</span>
+        <span class="night-bat bat-three">🦇</span>
+        <span class="night-bat bat-four">🦇</span>
+        <span class="night-candle candle-left">🕯️</span>
+        <span class="night-candle candle-right">🕯️</span>
+    </div>
 
     <input type="radio" name="nav-tab" id="tab-music" checked>
     <input type="radio" name="nav-tab" id="tab-blog">
@@ -2205,12 +2378,34 @@ Your chorus goes here...</div>
     });
 })();
 
-    // Create external video players only after the visitor explicitly clicks Play.
-    // This avoids dozens of TikTok/YouTube embeds initializing together in browsers
-    // that do not reliably honor loading="lazy" (including some in-app browsers).
+    // TikTok embeds are loaded lazily so their real cover image can appear under
+    // a transparent tap layer. Tapping removes the layer and reveals the player.
+    // Other external video players retain the original click-to-load behavior.
+    document.querySelectorAll('.lazy-video-placeholder[data-video-src*="tiktok.com/embed/v2/"]').forEach((placeholder) => {
+        const src = placeholder.dataset.videoSrc;
+        if (!src) return;
+
+        const iframe = document.createElement("iframe");
+        iframe.className = "tiktok-preview-frame";
+        iframe.src = src;
+        iframe.title = placeholder.dataset.videoTitle || "TikTok video preview";
+        iframe.loading = "lazy";
+        iframe.allow = "encrypted-media; picture-in-picture;";
+        iframe.allowFullscreen = true;
+        iframe.referrerPolicy = "strict-origin-when-cross-origin";
+        placeholder.parentElement.insertBefore(iframe, placeholder);
+        placeholder.classList.add("tiktok-overlay");
+        placeholder.setAttribute("aria-label", "Tap to open and play " + (placeholder.dataset.videoTitle || "TikTok video"));
+    });
+
     document.addEventListener("click", (event) => {
         const placeholder = event.target.closest(".lazy-video-placeholder");
         if (!placeholder || placeholder.disabled) return;
+
+        if (placeholder.classList.contains("tiktok-overlay")) {
+            placeholder.remove();
+            return;
+        }
 
         const src = placeholder.dataset.videoSrc;
         if (!src) return;
@@ -2228,7 +2423,6 @@ Your chorus goes here...</div>
         iframe.style.height = "100%";
         iframe.style.border = "0";
         iframe.style.display = "block";
-
         placeholder.replaceWith(iframe);
     });
 
