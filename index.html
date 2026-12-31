@@ -1367,216 +1367,19 @@
         @media (max-width: 560px) { .media-panel { padding: 13px; } .media-actions .media-btn { flex: 1 1 auto; } .media-items { grid-template-columns: repeat(2,minmax(0,1fr)); } }
 
     
-        /* =========================================================
-           FRIENDSTER-INSPIRED SKIN
-           Visual-only overrides: original page content, links,
-           embeds, IDs, scripts and admin functionality stay intact.
-           ========================================================= */
-        :root {
-            --bg-void: #dceaf5;
-            --bg-abyss: #c7dced;
-            --card-bg: #ffffff;
-            --card-inner: #f3f8fc;
-            --card-border: #a9c4dc;
-            --occult-purple: #2f6f9f;
-            --ember-orange: #4b91c2;
-            --ember-gold: #e6b94f;
-            --blood-crimson: #b84b55;
-            --text-main: #263b50;
-            --text-muted: #637b91;
-        }
-
-        html { background: #dceaf5; }
+        /* CREEPY BLACK BACKGROUND — preserves the original design and content */
         body {
-            color: #263b50;
-            background-color: #dceaf5;
+            background-color: #000000;
             background-image:
-                linear-gradient(180deg, #edf5fb 0, #dceaf5 260px, #d4e4f1 100%);
-            font-family: Arial, Helvetica, sans-serif;
-            padding-bottom: 30px;
+                radial-gradient(ellipse at 50% 0%, rgba(75, 0, 20, 0.28) 0%, transparent 58%),
+                radial-gradient(ellipse at 12% 48%, rgba(45, 0, 65, 0.18) 0%, transparent 48%),
+                radial-gradient(ellipse at 88% 72%, rgba(75, 0, 0, 0.16) 0%, transparent 50%),
+                linear-gradient(180deg, #030204 0%, #000000 55%, #050106 100%);
         }
-        .paranormal-mist, .night-decor { display: none !important; }
-
-        header {
-            padding: 24px 16px 18px;
-            background: linear-gradient(180deg, #397eae 0%, #2d6998 100%);
-            border-bottom: 4px solid #e7b84d;
-            box-shadow: 0 3px 10px rgba(29, 65, 95, .22);
-        }
-        .occult-sigils { color: #eaf5ff; text-shadow: none; animation: none; }
-        .studio-tag {
-            color: #244765;
-            background: #f8e6a9;
-            border: 1px solid #d6ad43;
-            box-shadow: none;
-        }
-        .ember-bar, .title-divider { display: none; }
-        header h1 {
-            color: #fff;
-            background: none;
-            -webkit-text-fill-color: #fff;
-            font-family: Arial, Helvetica, sans-serif;
-            font-size: clamp(1.8rem, 5vw, 2.8rem);
-            letter-spacing: .01em;
-            text-transform: none;
-            text-shadow: 1px 2px 0 rgba(0,0,0,.15);
-            filter: none;
-            animation: none;
-            margin: 5px 0 10px;
-        }
-        header p {
-            color: #e7f2fb;
-            font-family: Arial, Helvetica, sans-serif;
-            font-style: normal;
-        }
-        .cover-banner-box {
-            height: 145px;
-            max-width: 620px;
-            border: 3px solid rgba(255,255,255,.85);
-            border-radius: 8px;
-            box-shadow: 0 2px 9px rgba(12, 48, 78, .28);
-        }
-
-        .nav-tabs {
-            display: flex;
-            flex-wrap: wrap;
-            justify-content: center;
-            max-width: 100%;
-            border-radius: 7px;
-            padding: 5px;
-            gap: 4px;
-            background: #174f7b;
-            border: 1px solid #8bb5d4;
-            box-shadow: inset 0 1px 0 rgba(255,255,255,.16);
-        }
-        .tab-label {
-            color: #e8f3fb;
-            border-radius: 5px;
-            padding: 9px 15px;
-            font-size: .85rem;
-            letter-spacing: 0;
-        }
-        .tab-label:hover { color: #fff; background: #397fae; }
-        #tab-music:checked ~ header .label-music,
-        #tab-blog:checked ~ header .label-blog,
-        #tab-media:checked ~ header .label-media,
-        #tab-repair:checked ~ header .label-repair {
-            background: #f5df9b;
-            color: #244765;
-            box-shadow: inset 0 1px 2px rgba(0,0,0,.12);
-        }
-
-        .container {
-            max-width: 1160px;
-            margin: 20px auto 0;
-            padding: 0 14px;
-        }
-        .section { color: #263b50; }
-        .section h2, .section h3 { color: #285f89; }
-        .music-grid {
-            grid-template-columns: repeat(auto-fill, minmax(min(100%, 285px), 1fr));
-            gap: 16px;
-        }
-        .track-card, .blog-post, .blog-card, .video-news-item,
-        .record-card, .media-panel, .latest-posts-sidebar,
-        .video-box-link, .range999-report-card, .creator-news-card {
-            background: #fff !important;
-            color: #263b50 !important;
-            border: 1px solid #b7cddd !important;
-            border-radius: 7px !important;
-            box-shadow: 0 2px 5px rgba(35, 76, 108, .10) !important;
-        }
-        .track-card { padding: 16px; }
-        .track-card::before { color: #d6ad43; }
-        .track-title, .track-card h2, .track-card h3 {
-            color: #285f89 !important;
-            text-shadow: none !important;
-        }
-        .track-meta, .record-meta, .blog-date { color: #6b8296 !important; }
-        .format-badge, .record-badge {
-            color: #315d7d !important;
-            background: #e8f2f9 !important;
-            border: 1px solid #c4d8e7 !important;
-        }
-        details.lyrics-dropdown summary,
-        .section button, .media-btn {
-            color: #244765 !important;
-            background: linear-gradient(#fff, #e6f0f7) !important;
-            border: 1px solid #a9c4d8 !important;
-            border-radius: 5px !important;
-            box-shadow: 0 1px 1px rgba(0,0,0,.06) !important;
-        }
-        .category-bar, .section-sort-tools, .section-share-tools {
-            background: #edf5fb !important;
-            border: 1px solid #bdd1e0 !important;
-            border-radius: 6px !important;
-            padding: 10px !important;
-        }
-        .category-bar a, .category-bar button, .section a {
-            color: #216b9d;
-        }
-        .blog-list { gap: 14px; }
-        .blog-list > article, .blog-list > .blog-post,
-        .blog-list > .blog-entry, .blog-list > .news-card {
-            background: #fff;
-            border: 1px solid #b7cddd;
-            border-radius: 7px;
-            box-shadow: 0 2px 5px rgba(35,76,108,.08);
-        }
-        .blog-content { color: #344b60 !important; }
-        .video-news-item { padding: 12px; }
-        .video-news-header, .video-box-title { color: #285f89 !important; }
-        .latest-posts-sidebar { padding: 14px; }
-        .media-panel { padding: 16px; }
-        .media-panel h2, .media-panel h3 { color: #285f89 !important; }
-        .media-hub input:not([type=file]), .media-hub textarea,
-        .media-hub select {
-            color: #263b50 !important;
-            background: #f8fbfd !important;
-            border: 1px solid #b7cddd !important;
-            border-radius: 5px !important;
-        }
-        .media-hub label { color: #405f79 !important; }
-        .media-note, .media-intro { color: #607a91 !important; }
-        .album-card, .media-item {
-            background: #f8fbfd !important;
-            border: 1px solid #b7cddd !important;
-            border-radius: 6px !important;
-        }
-        .album-card h3, .album-card p, .media-item figcaption {
-            color: #344b60 !important;
-        }
-        .footer-sigil {
-            color: #527a98 !important;
-            text-shadow: none !important;
-        }
-        footer, .site-footer {
-            color: #5d7589 !important;
-        }
-
-        /* Give the existing sections a compact, old-social-network feel. */
-        .track-card, .video-news-item, .record-card, .media-panel {
-            position: relative;
-        }
-        .track-card::after, .video-news-item::after {
-            content: "";
-            display: block;
-            height: 3px;
-            background: linear-gradient(90deg, #397eae, #e7c56f);
-            border-radius: 3px;
-            opacity: .8;
-        }
-        a { color: #216b9d; }
-        a:hover { color: #174f7b; }
-        :focus-visible { outline: 3px solid #e2b84f; outline-offset: 2px; }
-
-        @media (max-width: 650px) {
-            header { padding: 20px 12px 16px; }
-            .cover-banner-box { height: 110px; }
-            .nav-tabs { width: 100%; }
-            .tab-label { flex: 1 1 calc(50% - 6px); text-align: center; padding: 9px 7px; }
-            .container { padding: 0 10px; margin-top: 13px; }
-            .music-grid { grid-template-columns: 1fr; }
+        .paranormal-mist {
+            background:
+                radial-gradient(circle at 20% 80%, rgba(90, 0, 35, 0.10), transparent 42%),
+                radial-gradient(circle at 80% 20%, rgba(65, 0, 90, 0.10), transparent 42%);
         }
 
     </style>
@@ -3421,6 +3224,91 @@ Your chorus goes here...</div>
         window.addEventListener('hashchange', () => openHash(window.location.hash, true));
     })();
 
+</script>
+
+
+<style id="automatic-holiday-banner-styles">
+#ph-holiday-banner{position:relative;z-index:9999;display:none;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap;padding:13px 18px;margin:0 auto 14px;width:min(100% - 24px,1200px);border:1px solid rgba(220,38,38,.55);border-radius:14px;background:linear-gradient(105deg,rgba(35,5,12,.97),rgba(12,7,20,.97),rgba(45,8,18,.97));box-shadow:0 8px 28px rgba(0,0,0,.42),0 0 22px rgba(150,20,40,.13);color:#fff;text-align:center;font-family:inherit}
+#ph-holiday-banner .ph-holiday-icon{font-size:23px;line-height:1}
+#ph-holiday-banner .ph-holiday-copy{display:flex;flex-direction:column;gap:3px;align-items:center}
+#ph-holiday-banner strong{font-size:clamp(14px,2.2vw,18px);letter-spacing:.04em}
+#ph-holiday-banner small{font-size:12px;color:#e8cbd2;opacity:.9}
+#ph-holiday-banner .ph-holiday-type{font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:#ffb4c1}
+@media(max-width:520px){#ph-holiday-banner{padding:11px 12px;gap:8px;margin-bottom:10px}}
+</style>
+
+<script id="automatic-philippine-holiday-banner">
+(() => {
+  // Dates below are checked using Philippine time, regardless of the visitor's device timezone.
+  const year = 2026;
+  const confirmed2026 = {
+    '01-01': ['New Year’s Day', 'Regular Holiday'],
+    '02-17': ['Chinese New Year', 'Special Non-Working Day'],
+    '02-24': ['Cebu City Charter Day', 'Cebu City Local Holiday'],
+    '03-20': ['Eid’l Fitr', 'Regular Holiday'],
+    '04-02': ['Maundy Thursday', 'Regular Holiday'],
+    '04-03': ['Good Friday', 'Regular Holiday'],
+    '04-04': ['Black Saturday', 'Special Non-Working Day'],
+    '04-09': ['Araw ng Kagitingan', 'Regular Holiday'],
+    '05-01': ['Labor Day', 'Regular Holiday'],
+    '05-27': ['Eid’l Adha', 'Regular Holiday'],
+    '06-12': ['Independence Day', 'Regular Holiday'],
+    '08-06': ['Cebu Province Founding Anniversary', 'Cebu Local Holiday'],
+    '08-21': ['Ninoy Aquino Day', 'Special Non-Working Day'],
+    '08-31': ['National Heroes Day', 'Regular Holiday'],
+    '09-09': ['Osmeña Day', 'Cebu Local Holiday'],
+    '11-01': ['All Saints’ Day', 'Special Non-Working Day'],
+    '11-02': ['All Souls’ Day', 'Additional Special Non-Working Day'],
+    '11-30': ['Bonifacio Day', 'Regular Holiday'],
+    '12-08': ['Feast of the Immaculate Conception', 'Special Non-Working Day'],
+    '12-24': ['Christmas Eve', 'Additional Special Non-Working Day'],
+    '12-25': ['Christmas Day', 'Regular Holiday'],
+    '12-30': ['Rizal Day', 'Regular Holiday'],
+    '12-31': ['Last Day of the Year', 'Special Non-Working Day']
+  };
+  const recurring = {
+    '01-01': ['New Year’s Day', 'Regular Holiday'],
+    '02-24': ['Cebu City Charter Day', 'Cebu City Local Holiday'],
+    '04-09': ['Araw ng Kagitingan', 'Regular Holiday'],
+    '05-01': ['Labor Day', 'Regular Holiday'],
+    '06-12': ['Independence Day', 'Regular Holiday'],
+    '08-06': ['Cebu Province Founding Anniversary', 'Cebu Local Holiday'],
+    '08-21': ['Ninoy Aquino Day', 'Special Non-Working Day'],
+    '09-09': ['Osmeña Day', 'Cebu Local Holiday'],
+    '11-01': ['All Saints’ Day', 'Special Non-Working Day'],
+    '11-30': ['Bonifacio Day', 'Regular Holiday'],
+    '12-08': ['Feast of the Immaculate Conception', 'Special Non-Working Day'],
+    '12-25': ['Christmas Day', 'Regular Holiday'],
+    '12-30': ['Rizal Day', 'Regular Holiday'],
+    '12-31': ['Last Day of the Year', 'Special Non-Working Day']
+  };
+  const parts = new Intl.DateTimeFormat('en-CA', {timeZone:'Asia/Manila',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date());
+  const get = type => parts.find(part => part.type === type)?.value;
+  const y = Number(get('year'));
+  const key = `${get('month')}-${get('day')}`;
+  let holiday = null;
+  if (y === year) holiday = confirmed2026[key] || null;
+  else holiday = recurring[key] || null;
+
+  // For future years, compute Holy Week dates. Their official holiday status should still be checked against that year's proclamation.
+  if (!holiday && y !== year) {
+    const a=y%19,b=Math.floor(y/100),c=y%100,d=Math.floor(b/4),e=b%4,f=Math.floor((b+8)/25),g=Math.floor((b-f+1)/3),h=(19*a+b-d-g+15)%30,i=Math.floor(c/4),k=c%4,l=(32+2*e+2*i-h-k)%7,m=Math.floor((a+11*h+22*l)/451),month=Math.floor((h+l-7*m+114)/31),day=((h+l-7*m+114)%31)+1;
+    const easter=new Date(Date.UTC(y,month-1,day));
+    const holyWeek=[[-3,'Maundy Thursday','Regular Holiday'],[-2,'Good Friday','Regular Holiday'],[-1,'Black Saturday','Special Non-Working Day']];
+    for(const [offset,name,type] of holyWeek){const d=new Date(easter);d.setUTCDate(d.getUTCDate()+offset);const mk=`${String(d.getUTCMonth()+1).padStart(2,'0')}-${String(d.getUTCDate()).padStart(2,'0')}`;if(mk===key){holiday=[name,type];break;}}
+  }
+  if (!holiday) return;
+  const banner=document.createElement('aside');
+  banner.id='ph-holiday-banner';
+  banner.setAttribute('role','status');
+  banner.setAttribute('aria-live','polite');
+  banner.innerHTML='<span class="ph-holiday-icon" aria-hidden="true">🎉</span><span class="ph-holiday-copy"><span class="ph-holiday-type">Today in the Philippines</span><strong></strong><small></small></span><span class="ph-holiday-icon" aria-hidden="true">🇵🇭</span>' ;
+  banner.querySelector('strong').textContent=holiday[0];
+  banner.querySelector('small').textContent=holiday[1] + (holiday[1].includes('Cebu') ? ' • Cebu' : ' • Nationwide');
+  banner.style.display='flex';
+  const body=document.body;
+  body.insertBefore(banner,body.firstChild);
+})();
 </script>
 
 </body>
