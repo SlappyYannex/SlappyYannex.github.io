@@ -1366,6 +1366,219 @@
         .media-note { font-size: .85rem; color: #bcaacb; }
         @media (max-width: 560px) { .media-panel { padding: 13px; } .media-actions .media-btn { flex: 1 1 auto; } .media-items { grid-template-columns: repeat(2,minmax(0,1fr)); } }
 
+    
+        /* =========================================================
+           FRIENDSTER-INSPIRED SKIN
+           Visual-only overrides: original page content, links,
+           embeds, IDs, scripts and admin functionality stay intact.
+           ========================================================= */
+        :root {
+            --bg-void: #dceaf5;
+            --bg-abyss: #c7dced;
+            --card-bg: #ffffff;
+            --card-inner: #f3f8fc;
+            --card-border: #a9c4dc;
+            --occult-purple: #2f6f9f;
+            --ember-orange: #4b91c2;
+            --ember-gold: #e6b94f;
+            --blood-crimson: #b84b55;
+            --text-main: #263b50;
+            --text-muted: #637b91;
+        }
+
+        html { background: #dceaf5; }
+        body {
+            color: #263b50;
+            background-color: #dceaf5;
+            background-image:
+                linear-gradient(180deg, #edf5fb 0, #dceaf5 260px, #d4e4f1 100%);
+            font-family: Arial, Helvetica, sans-serif;
+            padding-bottom: 30px;
+        }
+        .paranormal-mist, .night-decor { display: none !important; }
+
+        header {
+            padding: 24px 16px 18px;
+            background: linear-gradient(180deg, #397eae 0%, #2d6998 100%);
+            border-bottom: 4px solid #e7b84d;
+            box-shadow: 0 3px 10px rgba(29, 65, 95, .22);
+        }
+        .occult-sigils { color: #eaf5ff; text-shadow: none; animation: none; }
+        .studio-tag {
+            color: #244765;
+            background: #f8e6a9;
+            border: 1px solid #d6ad43;
+            box-shadow: none;
+        }
+        .ember-bar, .title-divider { display: none; }
+        header h1 {
+            color: #fff;
+            background: none;
+            -webkit-text-fill-color: #fff;
+            font-family: Arial, Helvetica, sans-serif;
+            font-size: clamp(1.8rem, 5vw, 2.8rem);
+            letter-spacing: .01em;
+            text-transform: none;
+            text-shadow: 1px 2px 0 rgba(0,0,0,.15);
+            filter: none;
+            animation: none;
+            margin: 5px 0 10px;
+        }
+        header p {
+            color: #e7f2fb;
+            font-family: Arial, Helvetica, sans-serif;
+            font-style: normal;
+        }
+        .cover-banner-box {
+            height: 145px;
+            max-width: 620px;
+            border: 3px solid rgba(255,255,255,.85);
+            border-radius: 8px;
+            box-shadow: 0 2px 9px rgba(12, 48, 78, .28);
+        }
+
+        .nav-tabs {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            max-width: 100%;
+            border-radius: 7px;
+            padding: 5px;
+            gap: 4px;
+            background: #174f7b;
+            border: 1px solid #8bb5d4;
+            box-shadow: inset 0 1px 0 rgba(255,255,255,.16);
+        }
+        .tab-label {
+            color: #e8f3fb;
+            border-radius: 5px;
+            padding: 9px 15px;
+            font-size: .85rem;
+            letter-spacing: 0;
+        }
+        .tab-label:hover { color: #fff; background: #397fae; }
+        #tab-music:checked ~ header .label-music,
+        #tab-blog:checked ~ header .label-blog,
+        #tab-media:checked ~ header .label-media,
+        #tab-repair:checked ~ header .label-repair {
+            background: #f5df9b;
+            color: #244765;
+            box-shadow: inset 0 1px 2px rgba(0,0,0,.12);
+        }
+
+        .container {
+            max-width: 1160px;
+            margin: 20px auto 0;
+            padding: 0 14px;
+        }
+        .section { color: #263b50; }
+        .section h2, .section h3 { color: #285f89; }
+        .music-grid {
+            grid-template-columns: repeat(auto-fill, minmax(min(100%, 285px), 1fr));
+            gap: 16px;
+        }
+        .track-card, .blog-post, .blog-card, .video-news-item,
+        .record-card, .media-panel, .latest-posts-sidebar,
+        .video-box-link, .range999-report-card, .creator-news-card {
+            background: #fff !important;
+            color: #263b50 !important;
+            border: 1px solid #b7cddd !important;
+            border-radius: 7px !important;
+            box-shadow: 0 2px 5px rgba(35, 76, 108, .10) !important;
+        }
+        .track-card { padding: 16px; }
+        .track-card::before { color: #d6ad43; }
+        .track-title, .track-card h2, .track-card h3 {
+            color: #285f89 !important;
+            text-shadow: none !important;
+        }
+        .track-meta, .record-meta, .blog-date { color: #6b8296 !important; }
+        .format-badge, .record-badge {
+            color: #315d7d !important;
+            background: #e8f2f9 !important;
+            border: 1px solid #c4d8e7 !important;
+        }
+        details.lyrics-dropdown summary,
+        .section button, .media-btn {
+            color: #244765 !important;
+            background: linear-gradient(#fff, #e6f0f7) !important;
+            border: 1px solid #a9c4d8 !important;
+            border-radius: 5px !important;
+            box-shadow: 0 1px 1px rgba(0,0,0,.06) !important;
+        }
+        .category-bar, .section-sort-tools, .section-share-tools {
+            background: #edf5fb !important;
+            border: 1px solid #bdd1e0 !important;
+            border-radius: 6px !important;
+            padding: 10px !important;
+        }
+        .category-bar a, .category-bar button, .section a {
+            color: #216b9d;
+        }
+        .blog-list { gap: 14px; }
+        .blog-list > article, .blog-list > .blog-post,
+        .blog-list > .blog-entry, .blog-list > .news-card {
+            background: #fff;
+            border: 1px solid #b7cddd;
+            border-radius: 7px;
+            box-shadow: 0 2px 5px rgba(35,76,108,.08);
+        }
+        .blog-content { color: #344b60 !important; }
+        .video-news-item { padding: 12px; }
+        .video-news-header, .video-box-title { color: #285f89 !important; }
+        .latest-posts-sidebar { padding: 14px; }
+        .media-panel { padding: 16px; }
+        .media-panel h2, .media-panel h3 { color: #285f89 !important; }
+        .media-hub input:not([type=file]), .media-hub textarea,
+        .media-hub select {
+            color: #263b50 !important;
+            background: #f8fbfd !important;
+            border: 1px solid #b7cddd !important;
+            border-radius: 5px !important;
+        }
+        .media-hub label { color: #405f79 !important; }
+        .media-note, .media-intro { color: #607a91 !important; }
+        .album-card, .media-item {
+            background: #f8fbfd !important;
+            border: 1px solid #b7cddd !important;
+            border-radius: 6px !important;
+        }
+        .album-card h3, .album-card p, .media-item figcaption {
+            color: #344b60 !important;
+        }
+        .footer-sigil {
+            color: #527a98 !important;
+            text-shadow: none !important;
+        }
+        footer, .site-footer {
+            color: #5d7589 !important;
+        }
+
+        /* Give the existing sections a compact, old-social-network feel. */
+        .track-card, .video-news-item, .record-card, .media-panel {
+            position: relative;
+        }
+        .track-card::after, .video-news-item::after {
+            content: "";
+            display: block;
+            height: 3px;
+            background: linear-gradient(90deg, #397eae, #e7c56f);
+            border-radius: 3px;
+            opacity: .8;
+        }
+        a { color: #216b9d; }
+        a:hover { color: #174f7b; }
+        :focus-visible { outline: 3px solid #e2b84f; outline-offset: 2px; }
+
+        @media (max-width: 650px) {
+            header { padding: 20px 12px 16px; }
+            .cover-banner-box { height: 110px; }
+            .nav-tabs { width: 100%; }
+            .tab-label { flex: 1 1 calc(50% - 6px); text-align: center; padding: 9px 7px; }
+            .container { padding: 0 10px; margin-top: 13px; }
+            .music-grid { grid-template-columns: 1fr; }
+        }
+
     </style>
 </head>
 <body>
