@@ -3297,5 +3297,53 @@ Your chorus goes here...</div>
 })();
 </script>
 
+
+
+<style id="philippine-clock-countdown-styles">
+#ph-site-clock{width:min(100% - 24px,1200px);margin:0 auto 14px;padding:12px 16px;border:1px solid rgba(160,35,55,.38);border-radius:13px;background:rgba(8,7,12,.88);box-shadow:0 6px 22px rgba(0,0,0,.28);color:#f7edf0;text-align:center;font-family:inherit}
+#ph-site-clock .ph-clock-line{font-size:clamp(13px,2vw,16px);letter-spacing:.035em}
+#ph-site-clock .ph-clock-line strong{color:#ffd4dc;font-variant-numeric:tabular-nums}
+#ph-countdown-panel{display:none;margin-top:10px;padding-top:10px;border-top:1px solid rgba(190,55,75,.28)}
+#ph-countdown-panel .ph-countdown-title{font-size:12px;text-transform:uppercase;letter-spacing:.13em;color:#ffb8c5}
+#ph-countdown-value{display:block;margin-top:3px;font-size:clamp(25px,6vw,42px);font-weight:800;letter-spacing:.06em;color:#fff;font-variant-numeric:tabular-nums;text-shadow:0 0 18px rgba(190,35,65,.35)}
+#ph-audio-enable{margin-top:9px;padding:7px 13px;border:1px solid rgba(230,100,120,.55);border-radius:999px;background:#241018;color:#fff;font:inherit;font-size:12px;cursor:pointer}
+#ph-audio-note{display:block;margin-top:5px;color:#cdbbc0;font-size:10px}
+</style>
+<script id="philippine-clock-christmas-newyear-countdown">
+(() => {
+  const zone = 'Asia/Manila';
+  const fmt = new Intl.DateTimeFormat('en-PH', {timeZone:zone,weekday:'long',day:'numeric',month:'long',year:'numeric'});
+  const timeFmt = new Intl.DateTimeFormat('en-PH', {timeZone:zone,hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:true});
+  const partsAt = date => Object.fromEntries(new Intl.DateTimeFormat('en-CA',{timeZone:zone,year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',second:'2-digit',hourCycle:'h23'}).formatToParts(date).map(p=>[p.type,p.value]));
+  const manilaTimestamp = (year, month, day) => Date.UTC(year,month-1,day) - 8*60*60*1000;
+  const root = document.createElement('section');
+  root.id = 'ph-site-clock';
+  root.setAttribute('aria-live','polite');
+  root.innerHTML = '<div class="ph-clock-line"><strong id="ph-current-date"></strong></div><div class="ph-clock-line">Philippine Time: <strong id="ph-current-time"></strong></div><div id="ph-countdown-panel"><div class="ph-countdown-title" id="ph-countdown-title"></div><strong id="ph-countdown-value">--:--:--</strong></div><button id="ph-audio-enable" type="button">🔔 Enable countdown sounds</button><small id="ph-audio-note">Sound starts after you tap the button (browser audio permission).</small>';
+  document.body.insertBefore(root, document.body.firstChild);
+  const dateEl=root.querySelector('#ph-current-date'), timeEl=root.querySelector('#ph-current-time');
+  const panel=root.querySelector('#ph-countdown-panel'), title=root.querySelector('#ph-countdown-title'), value=root.querySelector('#ph-countdown-value');
+  const audioButton=root.querySelector('#ph-audio-enable'), audioNote=root.querySelector('#ph-audio-note');
+  let audioContext=null, audioEnabled=false, lastTickSecond=null, lastBellTarget=null, lastTarget=null;
+  function audio(){ if(!audioContext){const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return null;audioContext=new AC();} if(audioContext.state==='suspended') audioContext.resume(); return audioContext; }
+  function tick(){ if(!audioEnabled)return;const ac=audio();if(!ac)return;const t=ac.currentTime;const osc=ac.createOscillator(),gain=ac.createGain(),delay=ac.createDelay(1.2),feedback=ac.createGain(),echoGain=ac.createGain();osc.type='square';osc.frequency.setValueAtTime(1150,t);osc.frequency.exponentialRampToValueAtTime(620,t+.075);gain.gain.setValueAtTime(.0001,t);gain.gain.exponentialRampToValueAtTime(.72,t+.006);gain.gain.exponentialRampToValueAtTime(.0001,t+.11);delay.delayTime.value=.19;feedback.gain.value=.28;echoGain.gain.value=.38;osc.connect(gain);gain.connect(ac.destination);gain.connect(delay);delay.connect(echoGain);echoGain.connect(ac.destination);delay.connect(feedback);feedback.connect(delay);osc.start(t);osc.stop(t+.12); }
+  function bell(){ if(!audioEnabled)return;const ac=audio();if(!ac)return;const t=ac.currentTime;[523.25,659.25,783.99,1046.5].forEach((freq,i)=>{const o=ac.createOscillator(),g=ac.createGain(),d=ac.createDelay(2),eg=ac.createGain();o.type='sine';o.frequency.value=freq;g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(i===0?.55:.27,t+.025);g.gain.exponentialRampToValueAtTime(.0001,t+3.8);d.delayTime.value=.42+i*.035;eg.gain.value=.32;o.connect(g);g.connect(ac.destination);g.connect(d);d.connect(eg);eg.connect(ac.destination);o.start(t);o.stop(t+4);}); }
+  audioButton.addEventListener('click',()=>{audioEnabled=true;const ac=audio();if(ac){audioButton.textContent='🔔 Countdown sounds enabled';audioNote.textContent='Final 10-second ticks and midnight bell are enabled on this device.';}else{audioEnabled=false;audioNote.textContent='This browser does not support Web Audio.';}});
+  function update(){
+    const now=new Date(), p=partsAt(now), y=Number(p.year), m=Number(p.month), d=Number(p.day);
+    dateEl.textContent=fmt.format(now);timeEl.textContent=timeFmt.format(now);
+    let target=null,label='';
+    if(m===12&&d===24){target=manilaTimestamp(y,12,25);label='Christmas Day begins in';}
+    else if(m===12&&d===31){target=manilaTimestamp(y+1,1,1);label='New Year begins in';}
+    if(target){panel.style.display='block';title.textContent=label;const remaining=Math.max(0,Math.ceil((target-now.getTime())/1000));const h=Math.floor(remaining/3600),min=Math.floor((remaining%3600)/60),sec=remaining%60;value.textContent=[h,min,sec].map(n=>String(n).padStart(2,'0')).join(':');
+      if(remaining<=10&&remaining>0&&remaining!==lastTickSecond){tick();lastTickSecond=remaining;}
+      if(remaining===0&&lastBellTarget!==target){bell();lastBellTarget=target;}
+      lastTarget=target;
+    }else{panel.style.display='none';lastTickSecond=null;lastTarget=null;}
+  }
+  update();setInterval(update,250);
+})();
+</script>
+
 </body>
 </html>
